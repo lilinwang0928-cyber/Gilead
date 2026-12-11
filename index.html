@@ -159,6 +159,14 @@ table.hist td,table.hist th{padding:6px 8px;border-bottom:1px solid var(--line);
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:.85rem}
 .sor-frame{width:100%;height:640px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
 .note{font-size:.85rem;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+.btn.sorb{border-color:var(--gold);color:var(--gold);font-weight:700}
+.btn.sorb:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 14px}
+.steps div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.steps b{color:var(--gold);font-family:Georgia,serif;font-size:1.3rem;margin-right:6px}
+.sq{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sq:last-child{border-bottom:0}
+.sq .en{font-size:1.05rem;margin:0}
 .kbd{font-family:ui-monospace,monospace;font-size:.8rem;border:1px solid var(--line);border-radius:5px;padding:0 5px}
 .andy{position:relative;margin:0 0 22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
 .andy img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -192,7 +200,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
    <button data-target="sents">💬 金句 100</button>
    <button data-target="chunks">🧩 語塊 50</button>
    <button data-target="paras">🔄 換句話說</button>
-   <button data-target="sor">🧱 注音積木</button>
+   <button data-target="sor">🧱 注音積木查詢</button>
    <button data-target="quiz">📝 測驗</button>
    <button data-target="wrong">📕 錯題本</button>
    <button data-target="prog">📈 我的進度</button>
@@ -224,7 +232,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
    <ol style="margin:0;padding-left:1.2em">
     <li><b>聽</b>：在「影片」點章節，聽原聲語境。</li>
     <li><b>跟</b>：「金句」逐句播放→錄音→回放對照，按 ✓ 完成。</li>
-    <li><b>拆</b>：「注音積木」用英文口說一點通看重音與音節。</li>
+    <li><b>拆</b>：按句子旁的「🧱 英文口說一點通」，查這句的注音積木（重音、音節、語調）。</li>
     <li><b>記</b>：「語塊」翻卡，答對 ✓、答錯 ×。</li>
     <li><b>寫</b>：「換句話說」先自己改寫，再看參考答案。</li>
     <li><b>測</b>：做 10 題測驗，錯題自動進錯題本。</li>
@@ -311,19 +319,29 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 
 <!-- SOR -->
 <section class="page" id="sor">
- <div class="sec-h"><div><h2>🧱 英文口說一點通｜注音積木</h2><p class="mute">SoR 專利注音積木：把句子貼進去，看重音、音節與語調。</p></div>
+ <div class="sec-h"><div><h2>🧱 注音積木｜用「英文口說一點通」查句子</h2><p class="mute">每一句的 SoR 專利注音積木都以英文口說一點通查詢為準：看重音、音節與語調，再回來跟讀。</p></div>
   <a class="btn pri" href="https://sor-tone.web.app/" target="_blank" rel="noopener">開啟英文口說一點通 ↗</a></div>
+ <div class="steps">
+  <div><b>1</b>選一句，按「🧱 英文口說一點通」——句子會自動複製並開啟網站。</div>
+  <div><b>2</b>在英文口說一點通選「打字輸入」，貼上（<span class="kbd">Ctrl</span>/<span class="kbd">⌘</span>+<span class="kbd">V</span>）後按 ↑。</div>
+  <div><b>3</b>看注音積木的重音與音節，回到學習單「▶ 播放 → 🎙 錄音 → ⇄ 對照」。</div>
+ </div>
  <div class="card" style="margin-bottom:14px">
   <div class="row">
    <select id="sorPick" style="flex:1;min-width:220px"></select>
-   <button class="btn" id="sorCopy">📋 複製句子</button>
-   <button class="btn pri" id="sorGo">複製並開啟 ↗</button>
+   <button class="btn pri" id="sorGo">🧱 用英文口說一點通查這句 ↗</button>
+   <button class="btn" id="sorCopy">📋 只複製</button>
    <button class="btn" id="sorPlay">▶ 聽一次</button>
   </div>
-  <p class="note" style="margin:10px 0 0">英文口說一點通目前不支援由網址帶入句子：按「複製並開啟」後，在打字輸入框貼上（<span class="kbd">Ctrl</span>/<span class="kbd">⌘</span> + <span class="kbd">V</span>）再按 ↑ 產生積木。每張金句卡上的 🧱 鈕也能直接帶你過去。</p>
+  <p class="note" style="margin:10px 0 0">英文口說一點通目前不支援由網址直接帶入句子，所以學習單會先幫你複製，貼上即可。金句、語塊例句、換句話說、錯題本與測驗解答旁也都有 🧱 按鈕。</p>
  </div>
+ <div class="card" style="margin-bottom:14px;padding:12px 6px">
+  <div class="row" style="padding:0 10px 8px;justify-content:space-between"><h3 style="margin:0">本日句子快查</h3><select id="sorDay"></select></div>
+  <div id="sorList"></div>
+ </div>
+ <h3 class="serif" style="margin:18px 0 8px">在本頁直接使用</h3>
  <iframe class="sor-frame" id="sorFrame" title="英文口說一點通" loading="lazy"></iframe>
- <p class="note">若上方框內沒有顯示，代表該網站不允許被嵌入，請用「開啟英文口說一點通」在新分頁使用。</p>
+ <p class="note">若上方框內沒有顯示，代表瀏覽器不允許嵌入，請用「🧱 用英文口說一點通查這句」在新分頁查詢。</p>
 </section>
 
 <!-- QUIZ -->
@@ -431,7 +449,7 @@ function go(id){
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.target===id));
   stopAll();
   if(id==='home')renderHome(); if(id==='prog')renderProg(); if(id==='wrong')renderWrong();
-  if(id==='video')ensureVideo(); if(id==='sor')ensureSor();
+  if(id==='video')ensureVideo(); if(id==='sor'){ensureSor();$('#sorDay').value=String(ST.day.s||0);renderSorList();}
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-target]');if(b){e.preventDefault();go(b.dataset.target);}});
@@ -510,12 +528,19 @@ function recBtns(key){const has=!!REC[key];return '<button class="btn sm rec" da
 
 /* ---------- SoR ---------- */
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();return ok;}}
-async function toSor(t){const ok=await copyText(t);toast(ok?'句子已複製，到英文口說一點通貼上即可':'請手動複製句子');window.open('https://sor-tone.web.app/','_blank','noopener');}
+function toSor(t){let w=null;try{w=window.open('https://sor-tone.web.app/','_blank');if(w)w.opener=null;}catch(e){}copyText(t).then(ok=>{toast(ok?'已複製：在英文口說一點通「打字輸入」貼上，按 ↑ 產生注音積木':'請手動複製這句：'+t);});if(!w){ensureSor();toast('已複製句子；新分頁被擋住，請在「注音積木查詢」頁使用');}}
+const SORB=k=>'<button class="btn sm sorb" data-sor="'+k+'" title="複製這句並開啟英文口說一點通，查注音積木">🧱 英文口說一點通</button>';
 let sorLoaded=false;function ensureSor(){if(!sorLoaded){$('#sorFrame').src='https://sor-tone.web.app/';sorLoaded=true;}}
 (function(){const sel=$('#sorPick');let h='<optgroup label="金句 100">';D.sents.forEach(s=>{h+='<option value="s'+s.n+'">'+s.n+'. '+esc(plain(s.t))+'</option>';});h+='</optgroup><optgroup label="換句話說 50">';D.paras.forEach(p=>{h+='<option value="p'+p.n+'">P'+p.n+'. '+esc(p.p)+'</option>';});h+='</optgroup><optgroup label="語塊例句 50">';D.chunks.forEach(c=>{h+='<option value="e'+c.n+'">C'+c.n+'. '+esc(c.ex)+'</option>';});sel.innerHTML=h+'</optgroup>';})();
 function sorText(){const v=$('#sorPick').value,n=+v.slice(1);if(v[0]==='s')return plain(D.sents[n-1].t);if(v[0]==='p')return D.paras[n-1].p;return D.chunks[n-1].ex;}
 $('#sorCopy').addEventListener('click',async()=>{toast(await copyText(sorText())?'已複製':'請手動複製');});
 $('#sorGo').addEventListener('click',()=>toSor(sorText()));
+(function(){let h='';D.days.forEach((d,i)=>{h+='<option value="'+i+'">Day '+(i+1)+'｜'+esc(d[1])+'</option>';});$('#sorDay').innerHTML=h;})();
+function renderSorList(){const d=+$('#sorDay').value;let h='';
+  D.sents.filter(x=>x.d===d).forEach(x=>{h+='<div class="sq"><div><span class="num gold serif">'+x.n+'</span> <span class="en" data-k="s'+x.n+'">'+enHTML(x.t)+'</span><div class="zh" style="font-size:.85rem">'+esc(x.zh)+'</div></div><div class="row" style="flex:none"><button class="btn sm" data-say="s'+x.n+'">▶</button>'+SORB('s'+x.n)+'</div></div>';});
+  D.paras.filter(x=>x.d===d).forEach(x=>{h+='<div class="sq"><div><span class="num gold serif">P'+x.n+'</span> <span class="en" data-k="p'+x.n+'">'+enHTML(x.p)+'</span><div class="zh" style="font-size:.85rem">換句話說｜'+esc(x.zh)+'</div></div><div class="row" style="flex:none"><button class="btn sm" data-say="p'+x.n+'">▶</button>'+SORB('p'+x.n)+'</div></div>';});
+  $('#sorList').innerHTML=h;}
+$('#sorDay').addEventListener('change',renderSorList);
 $('#sorPlay').addEventListener('click',()=>speak(sorText(),$('#sorPick').value,null));
 
 /* ---------- video ---------- */
@@ -584,7 +609,7 @@ function renderSents(){
     h+='<div class="sent'+(ST.sent[s.n]?' done':'')+'" id="card-'+k+'"><div class="meta"><span class="num">'+String(s.n).padStart(2,'0')+'</span><span class="pill">'+esc(SPK[s.spk])+'</span><button class="pill" data-seek="'+s.v+'" style="cursor:pointer">🎬 '+fmt(s.v)+'</button></div>'
      +'<div class="en'+(maskMode==='en'?' mask':'')+'" data-k="'+k+'">'+enHTML(s.t)+'</div><div class="zh'+(maskMode==='zh'?' mask':'')+'">'+esc(s.zh)+'</div>'
      +'<div class="acts"><button class="btn sm" data-say="'+k+'">▶ 播放</button><button class="btn sm" data-slow="'+k+'">🐢 慢速</button>'+recBtns(k)
-     +'<button class="btn sm" data-sor="'+k+'">🧱 注音積木</button><button class="btn sm '+(ST.sent[s.n]?'on':'')+'" data-done="'+s.n+'">'+(ST.sent[s.n]?'✓ 已練習':'○ 標記練習完成')+'</button></div></div>';});
+     +SORB(k)+'<button class="btn sm '+(ST.sent[s.n]?'on':'')+'" data-done="'+s.n+'">'+(ST.sent[s.n]?'✓ 已練習':'○ 標記練習完成')+'</button></div></div>';});
   box.innerHTML=h;
 }
 function textOf(k){const n=+k.slice(1);switch(k[0]){case's':return plain(D.sents[n-1].t);case'c':return D.chunks[n-1].c;case'e':return D.chunks[n-1].ex;case'p':return D.paras[n-1].p;case'o':return D.paras[n-1].o;}return'';}
@@ -612,7 +637,7 @@ function chunkCard(c,big){const m=ST.chunk[c.n];
    +'<div class="ba"><div class="gold serif" style="font-size:1.1rem">'+esc(c.c)+'</div><div style="font-size:1.05rem;font-weight:700">'+esc(c.zh)+'</div>'
    +'<div class="en" data-k="e'+c.n+'" style="font-size:'+(big?'1.15':'1')+'rem;margin:6px 0 0">'+enHTML(c.ex)+'</div><div class="zh" style="font-size:.88rem">'+esc(c.exzh)+'</div>'
    +'<div class="swap" style="margin-top:auto">🔄 換句話說：'+esc(c.syn)+'</div></div></div></div>';}
-function chunkActs(c){return '<div class="acts" style="justify-content:center"><button class="btn sm" data-say="c'+c.n+'">▶ 語塊</button><button class="btn sm" data-say="e'+c.n+'">▶ 例句</button>'+recBtns('e'+c.n)+'<button class="btn sm" data-seek="'+c.v+'">🎬 原聲</button><button class="btn sm" data-sor="e'+c.n+'">🧱 注音積木</button></div>'
+function chunkActs(c){return '<div class="acts" style="justify-content:center"><button class="btn sm" data-say="c'+c.n+'">▶ 語塊</button><button class="btn sm" data-say="e'+c.n+'">▶ 例句</button>'+recBtns('e'+c.n)+'<button class="btn sm" data-seek="'+c.v+'">🎬 原聲</button>'+SORB('e'+c.n)+'</div>'
   +'<div class="acts" style="justify-content:center"><button class="btn" data-know="'+c.n+'" style="border-color:var(--ok);color:var(--ok)">✓ 我會了</button><button class="btn" data-dunno="'+c.n+'" style="border-color:var(--bad);color:var(--bad)">× 還不熟</button></div>';}
 function renderChunks(){
   dayChips('#cDays','c',()=>{cIdx=0;renderChunks();});const d=ST.day.c;const list=D.chunks.filter(c=>c.d===d);
@@ -640,7 +665,7 @@ function renderParas(){
      +'<p class="mute" style="margin:10px 0 6px">✍️ 用自己的話改寫這句（意思相同、換掉關鍵語塊）：</p><textarea data-ptxt="'+p.n+'" placeholder="Try it in your own words…">'+esc(s.txt||'')+'</textarea>'
      +'<div class="acts"><button class="btn sm pri" data-pshow="'+p.n+'">👀 看參考答案</button></div>'
      +'<div class="ans'+(s.shown?' show':'')+'" id="ans'+p.n+'"><div class="en" data-k="p'+p.n+'" style="font-size:1.18rem;margin:0">'+enHTML(p.p)+'</div><div class="zh">'+esc(p.zh)+'</div><div class="swap" style="margin-top:6px">🔑 '+esc(p.note)+'</div>'
-     +'<div class="acts"><button class="btn sm" data-say="p'+p.n+'">▶ 播放</button><button class="btn sm" data-slow="p'+p.n+'">🐢 慢速</button>'+recBtns('p'+p.n)+'<button class="btn sm" data-sor="p'+p.n+'">🧱 注音積木</button>'
+     +'<div class="acts"><button class="btn sm" data-say="p'+p.n+'">▶ 播放</button><button class="btn sm" data-slow="p'+p.n+'">🐢 慢速</button>'+recBtns('p'+p.n)+SORB('p'+p.n)+''
      +'<button class="btn sm '+(s.done?'on':'')+'" data-pdone="'+p.n+'">'+(s.done?'✓ 已完成':'○ 標記完成')+'</button></div></div></div>';});
   $('#pList').innerHTML=h;
 }
@@ -691,7 +716,7 @@ function showQ(){
 }
 function answer(i){if(QZ.answered)return;QZ.answered=true;const q=QZ.qs[QZ.i];const ok=i===q.ans;
   $$('#qRun .choice').forEach((b,k)=>{b.disabled=true;if(k===q.ans)b.classList.add('ok');else if(k===i)b.classList.add('no');});
-  const fb=$('#qFb');fb.className='fb on '+(ok?'ok':'no');fb.innerHTML=(ok?'✅ 答對了！':'❌ 正確答案是 <b>'+'ABCD'[q.ans]+'. '+esc(q.choices[q.ans])+'</b>')+'<div style="margin-top:6px">'+q.exp+'</div>'+(q.say||q.play?'<button class="btn sm" style="margin-top:8px" id="qSay">▶ 聽正確句</button>':'');
+  const fb=$('#qFb');fb.className='fb on '+(ok?'ok':'no');fb.innerHTML=(ok?'✅ 答對了！':'❌ 正確答案是 <b>'+'ABCD'[q.ans]+'. '+esc(q.choices[q.ans])+'</b>')+'<div style="margin-top:6px">'+q.exp+'</div>'+(q.say||q.play?'<div class="row" style="margin-top:8px"><button class="btn sm" id="qSay">▶ 聽正確句</button>'+SORB(q.say||q.play)+'</div>':'');
   const sk=q.say||q.play;if(sk)$('#qSay').onclick=()=>speak(textOf(sk),sk,null);
   if(ok){QZ.score++;if(QZ.fromWrong)removeWrong(q.type,q.ref);}else addWrong(q.type,q.ref);
   save();$('#qNext').style.display='';$('#qNext').textContent=QZ.i===QZ.qs.length-1?'看結果 →':'下一題 →';
@@ -712,7 +737,7 @@ function wrongDesc(w){const C=D.chunks,S=D.sents,P=D.paras;
   const p=P[w.r-1];return{q:esc(p.o),a:'→ '+esc(p.p)+'<br><span class="swap">🔑 '+esc(p.note)+'</span>',k:'p'+p.n};}
 function renderWrong(){const ws=Object.values(ST.wrong).sort((a,b)=>b.c-a.c||(b.last>a.last?1:-1));
   if(!ws.length){$('#wList').innerHTML='<div class="empty card">目前沒有錯題 🎉<br>做完測驗或在語塊按「× 還不熟」的題目會出現在這裡。</div>';return;}
-  let h='<p class="mute">共 '+ws.length+' 題</p>';ws.forEach(w=>{const d=wrongDesc(w);h+='<div class="wi"><div class="row" style="justify-content:space-between"><div class="row"><span class="pill g">'+QT[w.t]+'</span><span class="pill">錯 '+w.c+' 次</span><span class="mute" style="font-size:.8rem">'+esc(w.last||'')+'</span></div><div class="row"><button class="btn sm" data-say="'+d.k+'">▶</button><button class="btn sm" data-wdel="'+w.t+':'+w.r+'">刪除</button></div></div><div class="serif" style="font-size:1.08rem;margin-top:6px">'+d.q+'</div><div class="mute">'+d.a+'</div></div>';});
+  let h='<p class="mute">共 '+ws.length+' 題</p>';ws.forEach(w=>{const d=wrongDesc(w);h+='<div class="wi"><div class="row" style="justify-content:space-between"><div class="row"><span class="pill g">'+QT[w.t]+'</span><span class="pill">錯 '+w.c+' 次</span><span class="mute" style="font-size:.8rem">'+esc(w.last||'')+'</span></div><div class="row"><button class="btn sm" data-say="'+d.k+'">▶</button>'+SORB(d.k)+'<button class="btn sm" data-wdel="'+w.t+':'+w.r+'">刪除</button></div></div><div class="serif" style="font-size:1.08rem;margin-top:6px">'+d.q+'</div><div class="mute">'+d.a+'</div></div>';});
   $('#wList').innerHTML=h;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wdel]');if(b){delete ST.wrong[b.dataset.wdel];save();renderWrong();}});
 $('#wRedo').addEventListener('click',()=>{const ws=shuffle(Object.values(ST.wrong)).slice(0,30);if(!ws.length){toast('錯題本是空的');return;}startQuiz(ws.map(w=>makeQ(w.t,w.r)),true,'錯題本');});
