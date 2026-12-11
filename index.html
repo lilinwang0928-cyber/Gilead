@@ -167,6 +167,24 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 .sq{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
 .sq:last-child{border-bottom:0}
 .sq .en{font-size:1.05rem;margin:0}
+.cmbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(760px,calc(100vw - 20px));z-index:90;display:none;background:var(--panel2);border:1px solid var(--gold);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);padding:10px 14px}
+.cmbar.on{display:block}
+.cmbar .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;color:var(--mute)}
+.cmbar .en{font-size:1.12rem;margin:4px 0 0;line-height:1.45}
+.cmbar .zh{font-size:.88rem}
+.cmbar .ctl{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.cmbar .ctl button{min-width:46px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:1.05rem}
+.cmbar .ctl .pp{background:var(--gold);color:#1a1205;border-color:var(--gold);min-width:64px}
+.cmbar .meter{margin-top:6px}
+body.cm-on{padding-bottom:170px}
+body.cm-on .toast{bottom:180px}
+.modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.modal .box{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 4px}
+.fld{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.fld>b{font-size:.92rem}
+.fld label{margin-right:10px;white-space:nowrap}
 .kbd{font-family:ui-monospace,monospace;font-size:.8rem;border:1px solid var(--line);border-radius:5px;padding:0 5px}
 .andy{position:relative;margin:0 0 22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
 .andy img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -190,6 +208,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
     </div>
     <button class="ibtn" id="checkinBtn" title="每日打卡">📅 打卡</button>
     <button class="ibtn" id="themeBtn" title="深淺版面切換">🌙</button>
+    <button class="ibtn" id="cmOpen" title="通勤連續朗讀" style="border-color:var(--gold);color:var(--gold);font-weight:700">🚗 通勤朗讀</button>
     <button class="ibtn" id="reloadBtn" title="重新整理">⟳</button>
    </div>
   </div>
@@ -221,6 +240,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
    <button class="btn pri" data-target="sents">開始今天的跟讀 →</button>
    <button class="btn" data-target="podcast">🎧 先聽 Podcast</button>
    <button class="btn" data-target="video">🎬 看影片</button>
+   <button class="btn" data-cmopen="1">🚗 通勤連續朗讀</button>
   </div>
  </div>
  <div class="grid g3" style="margin-top:16px" id="homeStats"></div>
@@ -292,6 +312,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
   <div class="row">
    <button class="btn sm" id="sPlayAll">▶ 連續播放本日</button>
    <button class="btn sm" id="sStop">■ 停止</button>
+   <button class="btn sm sorb" data-cmopen="1">🚗 通勤連續朗讀</button>
   </div>
   <div class="row">
    <span class="mute" style="font-size:.85rem">自我檢測：</span>
@@ -410,6 +431,26 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 </footer>
 
 <div class="lb" id="lb"><button class="x" id="lbX" aria-label="關閉">✕</button><button class="nv pv" id="lbP" aria-label="上一張">‹</button><img id="lbImg" alt=""><div class="cap" id="lbCap"></div><button class="nv nx" id="lbN" aria-label="下一張">›</button></div>
+<div class="modal" id="cmModal" role="dialog" aria-label="通勤連續朗讀設定"><div class="box">
+ <h3 class="serif">🚗 通勤連續朗讀</h3>
+ <p class="mute" style="margin:0 0 8px;font-size:.9rem">不用動手，一句接一句播：英文 → 停頓跟讀 → 中文。適合通勤、散步、做家事時磨耳朵。</p>
+ <div class="fld"><b>範圍</b><select id="cmScope"></select></div>
+ <div class="fld"><b>內容</b><div><label><input type="checkbox" id="cmS" checked> 金句</label><label><input type="checkbox" id="cmC"> 語塊＋例句</label><label><input type="checkbox" id="cmP"> 換句話說</label></div></div>
+ <div class="fld"><b>每句念</b><div class="seg" id="cmRep"><button data-x="1">1 次</button><button data-x="2">2 次</button><button data-x="3">3 次</button></div></div>
+ <div class="fld"><b>跟讀空檔</b><div class="seg" id="cmGap"><button data-x="1">1 秒</button><button data-x="2">2 秒</button><button data-x="4">4 秒</button><button data-x="6">6 秒</button></div></div>
+ <div class="fld"><b>中文</b><div class="seg" id="cmZh"><button data-x="after">英文後念中文</button><button data-x="before">先中文再英文</button><button data-x="off">不念中文</button></div></div>
+ <div class="fld"><b>順序</b><div><label><input type="checkbox" id="cmLoop" checked> 播完從頭循環</label><label><input type="checkbox" id="cmShuf"> 隨機順序</label></div></div>
+ <div class="fld"><b>定時停止</b><select id="cmTimer"><option value="0">不限時</option><option value="15">15 分鐘</option><option value="30">30 分鐘</option><option value="45">45 分鐘</option><option value="60">60 分鐘</option></select></div>
+ <p class="note" style="margin:12px 0">英文語音與語速沿用右上角設定（通勤建議選 🤖 Kokoro，不用網路）。播放時會盡量讓螢幕保持亮著；手機鎖定螢幕後，瀏覽器語音可能會暫停。</p>
+ <div class="row" style="justify-content:flex-end"><button class="btn" id="cmCancel">取消</button><button class="btn pri" id="cmGo">▶ 開始朗讀</button></div>
+</div></div>
+<div class="cmbar" id="cmBar" aria-live="polite">
+ <div class="top"><span id="cmInfo">🚗 通勤朗讀</span><span id="cmLeft"></span></div>
+ <div class="en" id="cmEn" data-k=""></div>
+ <div class="zh" id="cmZhTxt"></div>
+ <div class="meter"><i id="cmProg" style="width:0"></i></div>
+ <div class="ctl"><button id="cmPrev" title="上一句">⏮</button><button id="cmAgain" title="這句再念一次">🔁</button><button class="pp" id="cmPP" title="暫停／繼續">⏸</button><button id="cmNext" title="下一句">⏭</button><button id="cmSet" title="設定">⚙</button><button id="cmClose" title="結束">✕</button></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -447,7 +488,7 @@ function go(id){
   if(!document.getElementById(id))return;
   cur=id;$$('.page').forEach(p=>p.classList.toggle('on',p.id===id));
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.target===id));
-  stopAll();
+  if(!(window.__cmOn&&window.__cmOn()))stopAll();
   if(id==='home')renderHome(); if(id==='prog')renderProg(); if(id==='wrong')renderWrong();
   if(id==='video')ensureVideo(); if(id==='sor'){ensureSor();$('#sorDay').value=String(ST.day.s||0);renderSorList();}
   window.scrollTo({top:0,behavior:'smooth'});
@@ -478,6 +519,12 @@ function speak(text,key,el,opt){
   ST.listens=(ST.listens||0)+1;save();
   return new Promise(res=>{
     const done=()=>{clearHL();clearInterval(watchdog);res(tok===playToken);};
+    if(opt.zh){
+      if(!('speechSynthesis' in window)){res(false);return;}
+      const u=new SpeechSynthesisUtterance(text);const zv=voices.find(v=>/zh[-_]TW/i.test(v.lang))||voices.find(v=>/zh/i.test(v.lang));
+      if(zv){u.voice=zv;u.lang=zv.lang;}else u.lang='zh-TW';u.rate=1;u.onend=done;u.onerror=done;
+      setTimeout(()=>{if(tok!==playToken){res(false);return;}speechSynthesis.speak(u);},60);return;
+    }
     if(voice==='ko'&&key&&KO[key]){
       const a=new Audio('data:audio/mpeg;base64,'+KO[key]);curAudio=a;a.playbackRate=rate;
       a.ontimeupdate=()=>{if(a.duration)hlFrac(el,a.currentTime/a.duration);};
@@ -774,6 +821,65 @@ $('#expBtn').addEventListener('click',()=>{const data={app:'gilead-obama-hanks',
 $('#impBtn').addEventListener('click',()=>$('#impFile').click());
 $('#impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);const s=j&&j.state?j.state:j;if(!s||typeof s!=='object'||!('sent' in s))throw 0;ST=Object.assign(def(),s);save();applyTheme();applySlash();updCheckBtn();renderAll();toast('匯入成功！');}catch(_){toast('檔案格式不對，請選擇本學習單匯出的 JSON');}e.target.value='';};r.readAsText(f);});
 $('#resetBtn').addEventListener('click',()=>{if(confirm('確定清除所有學習進度、錯題與打卡紀錄？建議先匯出備份。')){const th=ST.theme;ST=def();ST.theme=th;save();renderAll();updCheckBtn();toast('已重設');}});
+
+/* ---------- commute continuous reading ---------- */
+const CMD={scope:'day',s:true,c:false,p:false,rep:2,gap:2,zh:'after',loop:true,shuf:false,timer:0};
+ST.cm=Object.assign({},CMD,ST.cm||{});
+const CM={on:false,playing:false,tok:0,items:[],i:0,end:0,wl:null,tick:null};
+window.__cmOn=()=>CM.on;
+(function(){let h='<option value="day">目前練習的那一天</option><option value="all">全部 Day 1–10</option>';D.days.forEach((d,i)=>{h+='<option value="'+i+'">Day '+(i+1)+'｜'+esc(d[1])+'</option>';});$('#cmScope').innerHTML=h;})();
+function cmSeg(sel,key){$$(sel+' button').forEach(b=>{b.onclick=()=>{$$(sel+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ST.cm[key]=isNaN(+b.dataset.x)?b.dataset.x:+b.dataset.x;save();};});}
+cmSeg('#cmRep','rep');cmSeg('#cmGap','gap');cmSeg('#cmZh','zh');
+function cmFill(){ST.cm=Object.assign({},CMD,ST.cm||{});const c=ST.cm;$('#cmScope').value=String(c.scope);$('#cmS').checked=c.s;$('#cmC').checked=c.c;$('#cmP').checked=c.p;$('#cmLoop').checked=c.loop;$('#cmShuf').checked=c.shuf;$('#cmTimer').value=String(c.timer);
+  [['#cmRep','rep'],['#cmGap','gap'],['#cmZh','zh']].forEach(([s,k])=>$$(s+' button').forEach(b=>b.classList.toggle('on',String(b.dataset.x)===String(c[k]))));}
+function cmOpen(){cmFill();$('#cmModal').classList.add('on');}
+document.addEventListener('click',e=>{if(e.target.closest('[data-cmopen]'))cmOpen();});
+$('#cmOpen').addEventListener('click',cmOpen);$('#cmSet').addEventListener('click',cmOpen);
+$('#cmCancel').addEventListener('click',()=>$('#cmModal').classList.remove('on'));
+$('#cmModal').addEventListener('click',e=>{if(e.target.id==='cmModal')$('#cmModal').classList.remove('on');});
+function cmBuild(){const c=ST.cm;let days;if(c.scope==='all')days=[0,1,2,3,4,5,6,7,8,9];else if(c.scope==='day')days=[ST.day.s||0];else days=[+c.scope];
+  const it=[];days.forEach(d=>{
+    if(c.s)D.sents.filter(x=>x.d===d).forEach(x=>it.push({lab:'金句 '+x.n+'｜Day '+(d+1),steps:[{k:'s'+x.n,t:plain(x.t),show:x.t}],zh:x.zh}));
+    if(c.c)D.chunks.filter(x=>x.d===d).forEach(x=>it.push({lab:'語塊 '+x.n+'｜Day '+(d+1),pre:{k:'c'+x.n,t:x.c},steps:[{k:'e'+x.n,t:x.ex,show:x.ex}],zh:x.c+'：'+x.zh+'。'+x.exzh}));
+    if(c.p)D.paras.filter(x=>x.d===d).forEach(x=>it.push({lab:'換句話說 P'+x.n+'｜Day '+(d+1),pre:{k:'o'+x.n,t:x.o},steps:[{k:'p'+x.n,t:x.p,show:x.p}],zh:x.zh}));});
+  return c.shuf?shuffle(it):it;}
+const cmSleep=(ms,tok)=>new Promise(r=>setTimeout(()=>r(tok===CM.tok),ms));
+async function cmWake(){try{if('wakeLock' in navigator&&!CM.wl){CM.wl=await navigator.wakeLock.request('screen');CM.wl.addEventListener('release',()=>{CM.wl=null;});}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&CM.playing)cmWake();});
+function cmShow(){const it=CM.items[CM.i];if(!it)return;const st=it.steps[0];
+  $('#cmEn').innerHTML=enHTML(st.show);$('#cmEn').dataset.k=st.k;$('#cmZhTxt').textContent=it.zh;
+  $('#cmInfo').textContent='🚗 '+it.lab+'　('+(CM.i+1)+' / '+CM.items.length+')';
+  $('#cmProg').style.width=((CM.i+1)/CM.items.length*100)+'%';$('#cmPP').textContent=CM.playing?'⏸':'▶';
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:plain(st.show),artist:it.zh,album:'Gilead 通勤朗讀'});}catch(e){}}}
+async function cmRun(){const tok=++CM.tok;CM.playing=true;cmWake();
+  while(CM.playing&&tok===CM.tok){
+    if(CM.i>=CM.items.length){if(ST.cm.loop){CM.i=0;if(ST.cm.shuf)CM.items=shuffle(CM.items);}else{cmPause();toast('通勤朗讀播完了 👏');return;}}
+    if(CM.end&&Date.now()>CM.end){cmPause();toast('定時到了，已停止朗讀');return;}
+    cmShow();const it=CM.items[CM.i],c=ST.cm,el=$('#cmEn');
+    const say=async(k,t,e)=>{const ok=await speak(t,k,e);return ok&&tok===CM.tok;};
+    const zh=async()=>{const ok=await speak(it.zh,null,null,{zh:true});return ok&&tok===CM.tok;};
+    if(c.zh==='before'){if(!await zh())return cmInterrupted(tok);if(!await cmSleep(600,tok))return;}
+    if(it.pre){if(!await say(it.pre.k,it.pre.t,null))return cmInterrupted(tok);if(!await cmSleep(700,tok))return;}
+    for(let r=0;r<c.rep;r++){const st=it.steps[0];if(!await say(st.k,st.t,el))return cmInterrupted(tok);if(!await cmSleep(c.gap*1000,tok))return;}
+    if(c.zh==='after'){if(!await zh())return cmInterrupted(tok);if(!await cmSleep(900,tok))return;}
+    if(tok!==CM.tok)return;CM.i++;}
+}
+function cmInterrupted(tok){if(tok===CM.tok&&CM.playing){CM.playing=false;$('#cmPP').textContent='▶';}}
+function cmPause(){CM.playing=false;CM.tok++;stopAll();$('#cmPP').textContent='▶';if(CM.wl){try{CM.wl.release();}catch(e){}CM.wl=null;}}
+function cmPlay(){if(!CM.items.length)return;CM.playing=true;cmRun();}
+function cmStart(){ST.cm=Object.assign({},CMD,ST.cm||{});const c=ST.cm;c.scope=$('#cmScope').value;c.s=$('#cmS').checked;c.c=$('#cmC').checked;c.p=$('#cmP').checked;c.loop=$('#cmLoop').checked;c.shuf=$('#cmShuf').checked;c.timer=+$('#cmTimer').value;save();
+  const items=cmBuild();if(!items.length){toast('請至少勾選一種內容');return;}
+  $('#cmModal').classList.remove('on');CM.items=items;CM.i=0;CM.on=true;CM.end=c.timer?Date.now()+c.timer*60000:0;
+  $('#cmBar').classList.add('on');document.body.classList.add('cm-on');
+  clearInterval(CM.tick);CM.tick=setInterval(()=>{$('#cmLeft').textContent=CM.end?'剩 '+Math.max(0,Math.ceil((CM.end-Date.now())/60000))+' 分':'';},1000);
+  pod.pause();cmPlay();}
+$('#cmGo').addEventListener('click',cmStart);
+$('#cmPP').addEventListener('click',()=>{if(CM.playing)cmPause();else cmPlay();});
+$('#cmNext').addEventListener('click',()=>{cmPause();CM.i=(CM.i+1)%CM.items.length;cmPlay();});
+$('#cmPrev').addEventListener('click',()=>{cmPause();CM.i=(CM.i-1+CM.items.length)%CM.items.length;cmPlay();});
+$('#cmAgain').addEventListener('click',()=>{cmPause();cmPlay();});
+$('#cmClose').addEventListener('click',()=>{cmPause();CM.on=false;clearInterval(CM.tick);$('#cmBar').classList.remove('on');document.body.classList.remove('cm-on');});
+if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>{if(CM.on&&!CM.playing)cmPlay();});navigator.mediaSession.setActionHandler('pause',()=>{if(CM.on)cmPause();});navigator.mediaSession.setActionHandler('nexttrack',()=>{if(CM.on)$('#cmNext').click();});navigator.mediaSession.setActionHandler('previoustrack',()=>{if(CM.on)$('#cmPrev').click();});}catch(e){}}
 
 function renderAll(){renderSents();renderChunks();renderParas();renderHome();renderProg();renderWrong();}
 applyTheme();applySlash();updCheckBtn();renderAll();go('home');
