@@ -122,6 +122,27 @@ textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid var(--li
 .chap .t{font-family:ui-monospace,Menlo,monospace;color:var(--gold);font-size:.85rem;flex:none;width:52px}
 .chap.ad{opacity:.55}
 audio{width:100%}
+.bookwrap{max-width:900px;margin:0 auto}
+.book{position:relative;perspective:2200px;padding:14px 14px 14px 26px;border-radius:18px;background:linear-gradient(90deg,#8a5a3c 0,#a8714c 12px,#7a4c31 22px,transparent 22px),var(--panel2);border:1px solid var(--line);box-shadow:var(--shadow)}
+html[data-theme=dark] .book{background:linear-gradient(90deg,#4a3350 0,#5e4066 12px,#3d2a43 22px,transparent 22px),var(--panel2)}
+.stack{position:relative;aspect-ratio:16/9;border-radius:4px 10px 10px 4px;box-shadow:4px 4px 0 -1px var(--panel),5px 5px 0 -1px var(--line),8px 8px 0 -2px var(--panel),9px 9px 0 -2px var(--line),0 10px 24px rgba(60,40,30,.18)}
+.leaf{position:absolute;inset:0;border-radius:4px 10px 10px 4px;overflow:hidden;background:#fff;transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf img{width:100%;height:100%;object-fit:contain;display:block;background:#fff;cursor:zoom-in}
+.leaf:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.16),transparent 7%,transparent 93%,rgba(0,0,0,.05))}
+.leaf.turn{z-index:3;box-shadow:-8px 0 24px rgba(0,0,0,.25)}
+.leaf .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,0,0,.35));opacity:0}
+.bk-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:64px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);font-size:1.6rem;color:var(--ink)}
+.bk-nav:disabled{opacity:.3;cursor:default}
+.bk-prev{left:-6px}.bk-next{right:-18px}
+.bk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 4px 0;flex-wrap:wrap}
+.bk-cap{font-family:"EB Garamond","Noto Serif TC",serif;font-size:1.12rem}
+.bk-no{font-family:"EB Garamond",Georgia,serif;color:var(--lav);font-size:1.3rem;margin-right:8px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 6px}
+.thumbs button{flex:none;width:120px;scroll-snap-align:center;border:2px solid transparent;border-radius:8px;padding:0;overflow:hidden;background:var(--panel);opacity:.65}
+.thumbs button.on{border-color:var(--lav);opacity:1}
+.thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media (max-width:640px){.book{padding:8px 8px 8px 18px}.bk-nav{width:36px;height:52px;font-size:1.3rem}.bk-prev{left:-4px}.bk-next{right:-10px}.thumbs button{width:88px}}
+@media (prefers-reduced-motion:reduce){.leaf{transition:none!important}}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
 .gal button{border:1px solid var(--line);border-radius:10px;overflow:hidden;padding:0;background:var(--panel);text-align:left}
 .gal img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
@@ -340,8 +361,17 @@ html[data-theme=dark] .pick button.on{color:#17200f}
    <span class="mute" id="podPosNote" style="font-size:.85rem"></span>
   </div>
  </div>
- <h3 class="serif" style="margin:22px 0 10px">圖卡（點圖放大，可用 ← → 翻頁）</h3>
- <div class="gal" id="gal"></div>
+ <h3 class="serif" style="margin:24px 0 10px">📖 圖卡手札（點兩側或左右滑動翻頁，點圖放大）</h3>
+ <div class="bookwrap">
+  <div class="book" id="book">
+   <button class="bk-nav bk-prev" id="bkPrev" aria-label="上一頁">‹</button>
+   <div class="stack" id="bkStack"><div class="leaf" id="bkBase"><img id="bkImg" alt=""></div></div>
+   <button class="bk-nav bk-next" id="bkNext" aria-label="下一頁">›</button>
+  </div>
+  <div class="bk-bar"><div><span class="bk-no" id="bkNo"></span><span class="bk-cap" id="bkCap"></span></div>
+   <div class="row"><button class="btn sm" id="bkAuto">▶ 自動翻頁</button><button class="btn sm" id="bkZoom">🔍 放大</button></div></div>
+  <div class="thumbs" id="thumbs"></div>
+ </div>
 </section>
 
 <!-- VIDEO -->
@@ -689,8 +719,31 @@ let podSaveT=0;pod.addEventListener('timeupdate',()=>{const n=Date.now();if(n-po
 pod.addEventListener('play',()=>{try{speechSynthesis.cancel();}catch(e){}});
 $$('[data-pskip]').forEach(b=>b.addEventListener('click',()=>{pod.currentTime=Math.max(0,pod.currentTime+ +b.dataset.pskip);}));
 segInit('#podRate','pr',ST.podRate||1,r=>{ST.podRate=parseFloat(r);pod.playbackRate=ST.podRate;save();});
-(function(){let h='';IMGS.forEach((im,i)=>{h+='<button data-lb="'+i+'"><img src="'+im.src+'" alt="'+esc(im.cap)+'" loading="lazy"><span>'+(i+1)+'. '+esc(im.cap)+'</span></button>';});$('#gal').innerHTML=h;})();
-let lbI=0;function lbShow(i){lbI=(i+IMGS.length)%IMGS.length;$('#lbImg').src=IMGS[lbI].src;$('#lbCap').textContent=(lbI+1)+' / '+IMGS.length+'　'+IMGS[lbI].cap;$('#lb').classList.add('on');}
+/* flip-book */
+let bkI=0,bkBusy=false,bkTimer=null;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){$('#thumbs').innerHTML=IMGS.map((im,i)=>'<button data-bk="'+i+'" aria-label="第 '+(i+1)+' 頁"><img src="'+im.src+'" alt="" loading="lazy"></button>').join('');})();
+function bkSet(i){bkI=i;$('#bkImg').src=IMGS[i].src;$('#bkImg').alt=IMGS[i].cap;$('#bkNo').textContent=String(i+1).padStart(2,'0')+' / '+IMGS.length;$('#bkCap').textContent=IMGS[i].cap;
+  $('#bkPrev').disabled=i===0;$('#bkNext').disabled=i===IMGS.length-1;
+  $$('#thumbs button').forEach((b,k)=>b.classList.toggle('on',k===i));const t=$('#thumbs button.on');if(t&&cur==='podcast')t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
+function bkLeaf(src,from){const l=document.createElement('div');l.className='leaf turn';l.innerHTML='<img src="'+src+'" alt=""><div class="shade"></div>';l.style.transform='rotateY('+from+'deg)';$('#bkStack').appendChild(l);return l;}
+function bkGo(to){if(bkBusy||to<0||to>=IMGS.length||to===bkI)return;const fwd=to>bkI;
+  if(RM){bkSet(to);return;}bkBusy=true;const dur=700;
+  if(fwd){const l=bkLeaf(IMGS[bkI].src,0);bkSet(to);l.style.transition='transform '+dur+'ms cubic-bezier(.45,.05,.3,1)';const sh=l.querySelector('.shade');sh.style.transition='opacity '+dur+'ms';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{l.style.transform='rotateY(-178deg)';sh.style.opacity='1';}));
+    setTimeout(()=>{l.remove();bkBusy=false;},dur+30);}
+  else{const l=bkLeaf(IMGS[to].src,-178);const sh=l.querySelector('.shade');sh.style.opacity='1';l.style.transition='transform '+dur+'ms cubic-bezier(.45,.05,.3,1)';sh.style.transition='opacity '+dur+'ms';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{l.style.transform='rotateY(0deg)';sh.style.opacity='0';}));
+    setTimeout(()=>{bkSet(to);l.remove();bkBusy=false;},dur+30);}}
+$('#bkPrev').addEventListener('click',()=>{bkStop();bkGo(bkI-1);});
+$('#bkNext').addEventListener('click',()=>{bkStop();bkGo(bkI+1);});
+$('#bkImg').addEventListener('click',()=>lbShow(bkI));$('#bkZoom').addEventListener('click',()=>lbShow(bkI));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b){bkStop();bkGo(+b.dataset.bk);}});
+function bkStop(){if(bkTimer){clearInterval(bkTimer);bkTimer=null;$('#bkAuto').textContent='▶ 自動翻頁';}}
+$('#bkAuto').addEventListener('click',()=>{if(bkTimer){bkStop();return;}$('#bkAuto').textContent='⏸ 停止翻頁';bkTimer=setInterval(()=>{if(bkI>=IMGS.length-1)bkGo(0);else bkGo(bkI+1);},7000);});
+(function(){let x0=null;const st=$('#bkStack');st.addEventListener('pointerdown',e=>{x0=e.clientX;});st.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){bkStop();bkGo(bkI+(dx<0?1:-1));}});})();
+document.addEventListener('keydown',e=>{if(cur!=='podcast'||$('#lb').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;if(e.key==='ArrowRight'){bkStop();bkGo(bkI+1);}if(e.key==='ArrowLeft'){bkStop();bkGo(bkI-1);}});
+bkSet(0);
+let lbI=0;function lbShow(i){bkStop();lbI=(i+IMGS.length)%IMGS.length;$('#lbImg').src=IMGS[lbI].src;$('#lbCap').textContent=(lbI+1)+' / '+IMGS.length+'　'+IMGS[lbI].cap;$('#lb').classList.add('on');}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b)lbShow(+b.dataset.lb);});
 $('#lbX').addEventListener('click',()=>$('#lb').classList.remove('on'));
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').classList.remove('on');});
