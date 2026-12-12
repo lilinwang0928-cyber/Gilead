@@ -19,19 +19,27 @@ h1,h2,h3,.serif{font-family:"EB Garamond","Noto Serif TC",Georgia,"Songti TC","P
 a{color:var(--gold)}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .bar{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
 .brand .logo{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--gold2),var(--gold) 45%,transparent 70%);box-shadow:0 0 18px var(--gold);flex:none}
 .brand b{font-family:Georgia,"Noto Serif TC",serif;font-size:1.1rem;white-space:nowrap}
 .brand small{display:block;color:var(--mute);font-size:.75rem;line-height:1.2}
 .ctrl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.vctl{display:flex;gap:6px;flex-wrap:wrap}
+#ctrlTog{display:none}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
 .seg button{border:0;background:transparent;padding:6px 11px;font-size:.85rem;color:var(--mute)}
 .seg button.on{background:var(--gold);color:#1a1205;font-weight:700}
 .ibtn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 11px;font-size:.85rem}
 .ibtn:hover{border-color:var(--gold)}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 0 8px;scrollbar-width:thin}
+.navwrap{position:relative}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none;scroll-behavior:smooth}
+nav.tabs::-webkit-scrollbar{display:none}
+.navwrap .fade{position:absolute;top:0;bottom:8px;width:56px;display:none;align-items:center;border:0;padding:0;font-size:1.3rem;color:var(--ink);z-index:2}
+.navwrap .fade.l{left:0;justify-content:flex-start;background:linear-gradient(90deg,var(--bg) 45%,transparent)}
+.navwrap .fade.r{right:0;justify-content:flex-end;background:linear-gradient(270deg,var(--bg) 45%,transparent)}
+.navwrap.can-l .fade.l,.navwrap.can-r .fade.r{display:flex}
 nav.tabs button{flex:none;border:1px solid transparent;background:transparent;padding:7px 12px;border-radius:999px;color:var(--mute);font-size:.92rem;white-space:nowrap}
 nav.tabs button.on{border-color:var(--sc,var(--gold));color:var(--sc,var(--gold));background:color-mix(in srgb,var(--sc,var(--gold)) 11%,transparent);font-weight:700}
 #podcast,#video,[data-target=podcast],[data-target=video]{--sc:var(--lav)}
@@ -64,7 +72,9 @@ html[data-theme=dark] .hero{background:linear-gradient(120deg,#2a2140 0%,#3a2438
 .pill{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--mute);border:1px solid var(--line)}
 .pill.g{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
 .btn{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px 14px;font-size:.92rem;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{border-color:var(--gold)}
+.btn:hover:not(:disabled){border-color:var(--gold)}
+.btn:disabled,.ibtn:disabled{opacity:.38;cursor:not-allowed;filter:grayscale(1)}
+::placeholder{color:var(--mute);opacity:1}
 .btn.pri{background:var(--gold);border-color:var(--gold);color:#1a1205;font-weight:700}
 .btn.sm{padding:5px 10px;font-size:.82rem;border-radius:8px}
 .btn.on{border-color:var(--ok);color:var(--ok)}
@@ -95,11 +105,12 @@ html[data-theme=dark] .daychips button.on{color:#1a1205}
 .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;margin-bottom:14px}
 /* chunk cards */
-.flip{perspective:1000px;height:230px;cursor:pointer}
-.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
-.flip.f .in{transform:rotateY(180deg)}
-.flip .fa,.flip .ba{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--panel);display:flex;flex-direction:column;box-shadow:var(--shadow)}
-.flip .ba{transform:rotateY(180deg);background:var(--panel2)}
+.flip{height:230px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%}
+.flip .fa,.flip .ba{position:absolute;inset:0;transition:opacity .35s ease,transform .35s ease;border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--panel);display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.flip .ba{background:var(--panel2);opacity:0;visibility:hidden;transform:scale(.97)}
+.flip.f .fa{opacity:0;visibility:hidden;transform:scale(.97)}
+.flip.f .ba{opacity:1;visibility:visible;transform:none}
 .flip .fa{align-items:center;justify-content:center;text-align:center}
 .flip .big{font-family:"EB Garamond",Georgia,serif;font-size:1.65rem;color:var(--sc,var(--gold))}
 .flip.m1 .fa{border-color:var(--ok)}
@@ -116,6 +127,11 @@ textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid var(--li
 /* video & podcast */
 .vid{position:relative;padding-top:56.25%;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;z-index:2;border:0;padding:0;background:linear-gradient(135deg,#2a2140,#3b2b22);cursor:pointer;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.poster .pt{position:absolute;left:16px;bottom:14px;color:#fff;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);font-size:1.05rem}
+.poster .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:14px;background:rgba(230,40,40,.92);color:#fff;font-size:1.7rem;display:grid;place-items:center}
+.vid.live .poster{display:none}
 .chaps{max-height:520px;overflow:auto;padding-right:4px}
 .chap{display:flex;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:8px 10px;border-radius:10px;align-items:baseline}
 .chap:hover{border-color:var(--line);background:var(--panel2)}
@@ -156,7 +172,7 @@ html[data-theme=dark] .book{background:linear-gradient(90deg,#4a3350 0,#5e4066 1
 .lb .pv{left:10px}.lb .nx{right:10px}
 /* quiz */
 .qbox{max-width:760px;margin:0 auto}
-.qprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.qprog{height:8px;border-radius:99px;background:color-mix(in srgb,var(--mute) 22%,transparent);overflow:hidden;margin-bottom:14px}
 .qprog i{display:block;height:100%;background:var(--gold);transition:width .3s}
 .qprompt{font-size:1.15rem;margin:8px 0 14px}
 .qprompt .en{font-size:1.2rem}
@@ -168,14 +184,26 @@ html[data-theme=dark] .book{background:linear-gradient(90deg,#4a3350 0,#5e4066 1
 .fb.on{display:block}
 .fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid var(--ok)}
 .fb.no{background:color-mix(in srgb,var(--bad) 12%,transparent);border:1px solid var(--bad)}
+input[type=search],input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+input[type=search]:focus,input[type=text]:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--sc,var(--gold)) 60%,transparent);outline-offset:1px}
 select{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
 /* progress */
 .stat{text-align:center;padding:16px}
 .stat .v{font-family:Georgia,serif;font-size:2rem;color:var(--gold);line-height:1.1}
 .stat .l{font-size:.85rem;color:var(--mute)}
-.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.daygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.meter{height:8px;border-radius:99px;background:color-mix(in srgb,var(--mute) 22%,transparent);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;min-width:0;background:var(--sage);border-radius:99px}
+.pct{font-size:.78rem;color:var(--mute);margin-top:3px;text-align:right;font-variant-numeric:tabular-nums}
+.daygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:980px){.daygrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.daygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:400px){.daygrid{grid-template-columns:1fr}}
+#pStats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){#pStats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){#pStats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat .v{font-size:1.6rem}}
+.cgrid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cgrid{grid-template-columns:1fr}}
 .dayc{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);text-align:left}
 .dayc.done{border-color:var(--ok)}
 .dayc .d{font-size:.78rem;color:var(--gold);font-weight:700}
@@ -188,18 +216,18 @@ select{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid v
 table.hist{width:100%;border-collapse:collapse;font-size:.9rem}
 table.hist td,table.hist th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
 .wi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);margin-bottom:10px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#1a1205;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:all .3s;z-index:200;pointer-events:none;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;top:10px;bottom:auto;font-size:.88rem;box-shadow:0 6px 18px rgba(0,0,0,.18);transform:translateX(-50%) translateY(-20px);background:var(--gold);color:#1a1205;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:all .3s;z-index:200;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .empty{text-align:center;padding:40px 10px;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:.85rem}
-.sor-frame{width:100%;height:640px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.sor-frame{width:100%;height:520px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
 .note{font-size:.85rem;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
 .btn.sorb{border-color:var(--gold);color:var(--gold);font-weight:700}
 .btn.sorb:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 14px}
 .steps div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
 .steps b{color:var(--gold);font-family:Georgia,serif;font-size:1.3rem;margin-right:6px}
-.sq{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
 .sq:last-child{border-bottom:0}
 .sq .en{font-size:1.05rem;margin:0}
 .cmbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(760px,calc(100vw - 20px));z-index:90;display:none;background:var(--panel2);border:1px solid var(--gold);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);padding:10px 14px}
@@ -212,7 +240,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);fo
 .cmbar .ctl .pp{background:var(--gold);color:#1a1205;border-color:var(--gold);min-width:64px}
 .cmbar .meter{margin-top:6px}
 body.cm-on{padding-bottom:170px}
-body.cm-on .toast{bottom:180px}
+
 .modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px}
 .modal.on{display:flex}
 .modal .box{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
@@ -258,13 +286,15 @@ html[data-theme=dark] .pick button.on{color:#17200f}
 .chk label{display:block;margin:4px 0}
 .mine{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 .kbd{font-family:ui-monospace,monospace;font-size:.8rem;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.andy{display:none}
+body.on-home .andy{display:block}
 .andy{position:relative;margin:0 0 22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
 .andy img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .andy figcaption{padding:14px 20px;background:var(--panel2);color:var(--ink)}
 .andy .l1{font-family:Georgia,serif;font-style:italic;font-size:clamp(1rem,2.6vw,1.35rem);line-height:1.35}
 .andy .l2{font-size:.95rem}
 @media (max-width:820px){.hero{grid-template-columns:1fr}.hero .pic{order:-1}}
-@media (max-width:640px){header.top{position:static}.ctrl{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.ctrl>*{flex:none}.en{font-size:1.12rem}.brand small{display:none}.hero{padding:24px 18px}.sor-frame{height:520px}}
+@media (max-width:640px){header.top{position:sticky}.bar{padding:6px 0;gap:6px}.brand .logo{width:26px;height:26px}.brand b{font-size:1rem}.ctrl{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}.ctrl>*{flex:none}#ctrlTog{display:inline-flex}.vctl{display:none}header.top.open .ctrl{flex-wrap:wrap;overflow:visible}header.top.open .vctl{display:flex;width:100%;order:9}header.top.open .bar{flex-wrap:wrap}nav.tabs button{padding:6px 10px;font-size:.88rem}.en{font-size:1.12rem}.brand small{display:none}.hero{padding:24px 18px}.sor-frame{height:420px}}
 </style>
 </head>
 <body>
@@ -273,18 +303,20 @@ html[data-theme=dark] .pick button.on{color:#17200f}
   <div class="bar">
    <div class="brand"><div class="logo"></div><div><b>Gilead 基列家書</b><small>Obama × Tom Hanks｜100 金句 × 50 語塊 × 50 換句話說</small></div></div>
    <div class="ctrl">
-    <div class="seg" id="voiceSeg" title="英文語音">
+    <button class="ibtn" id="ctrlTog" aria-expanded="false">🔊 語音設定</button>
+    <div class="vctl"><div class="seg" id="voiceSeg" title="英文語音">
      <button data-v="us">🇺🇸 美式</button><button data-v="uk">🇬🇧 英式</button><button data-v="ko">🤖 Kokoro</button>
     </div>
     <div class="seg" id="rateSeg" title="語速">
      <button data-r="0.7">0.7×</button><button data-r="0.85">0.85×</button><button data-r="1">1×</button>
-    </div>
+    </div></div>
     <button class="ibtn" id="checkinBtn" title="每日打卡">📅 打卡</button>
     <button class="ibtn" id="themeBtn" title="深淺版面切換">🌙</button>
     <button class="ibtn" id="cmOpen" title="通勤連續朗讀" style="border-color:var(--gold);color:var(--gold);font-weight:700">🚗 通勤朗讀</button>
     <button class="ibtn" id="reloadBtn" title="重新整理">⟳</button>
    </div>
   </div>
+  <div class="navwrap" id="navwrap"><button class="fade l" id="navL" aria-label="往左看更多">‹</button>
   <nav class="tabs" id="tabs">
    <button data-target="home">🏠 首頁</button>
    <button data-target="podcast">🎧 Podcast</button>
@@ -297,7 +329,7 @@ html[data-theme=dark] .pick button.on{color:#17200f}
    <button data-target="quiz">📝 測驗</button>
    <button data-target="wrong">📕 錯題本</button>
    <button data-target="prog">📈 我的進度</button>
-  </nav>
+  </nav><button class="fade r" id="navR" aria-label="往右看更多">›</button></div>
  </div>
 </header>
 
@@ -307,7 +339,7 @@ html[data-theme=dark] .pick button.on{color:#17200f}
 <section class="page" id="home">
  <div class="hero">
   <div><span class="pill g">A Great Book with Barack Obama</span>
-  <h1>The Wonder of Ordinary Life<br><span class="gold">平凡生活中的不凡智慧</span></h1>
+  <h1>Gilead 基列家書<br><span class="gold">平凡生活中的不凡智慧</span></h1>
   <p class="mute" style="max-width:720px;margin:0">歐巴馬與湯姆·漢克斯透過 Marilynne Robinson 的小說《Gilead》（基列家書），談生命有限、信仰、父子關係、寬恕與恩典。十天跟讀，每天 10 句金句、5 組語塊、5 題換句話說。</p>
   <div class="q">“So much of faith is just recognizing that miracle of life and gratitude for it.”<div class="mute" style="font-style:normal;font-size:.85rem;margin-top:4px">— Tom Hanks</div></div>
   <div class="row" style="margin-top:16px">
@@ -348,7 +380,7 @@ html[data-theme=dark] .pick button.on{color:#17200f}
   <div class="card">
    <h3 style="margin-top:0">小提醒</h3>
    <ul style="margin:0;padding-left:1.2em">
-    <li>右上角可切換 <b>美式／英式</b>（瀏覽器語音）與 <b>Kokoro AI 錄音</b>（內建音檔，離線也能播）。</li>
+    <li>頁首的語音設定可切換 <b>美式／英式</b>（瀏覽器語音）與 <b>Kokoro AI 錄音</b>（內建音檔，離線也能播）；手機版請按「🔊 語音設定」展開。</li>
     <li>點英文句子裡的任何單字，會單獨念那個字。</li>
     <li>錄音只存在這次開啟的頁面；學習進度存在這台裝置的瀏覽器，可在「我的進度」匯出備份。</li>
     <li>金句中標示「《Gilead》引文」者為小說原文，由兩位講者朗讀，並非他們本人的話。</li>
@@ -401,7 +433,7 @@ html[data-theme=dark] .pick button.on{color:#17200f}
  <a class="btn sm" href="https://youtu.be/oJXXnwEObyo" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
  <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(240px,1fr)" id="vidGrid">
   <div>
-   <div class="vid"><iframe id="yt" referrerpolicy="strict-origin-when-cross-origin" title="Barack Obama & Tom Hanks on Marilynne Robinson's Gilead" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+   <div class="vid"><button class="poster" id="ytPoster" aria-label="播放影片"><img src="https://i.ytimg.com/vi/oJXXnwEObyo/hqdefault.jpg" alt="" onerror="this.remove()"><span class="pt">Barack Obama &amp; Tom Hanks on Gilead</span><span class="pb">▶</span></button><iframe id="yt" referrerpolicy="strict-origin-when-cross-origin" title="Barack Obama & Tom Hanks on Marilynne Robinson's Gilead" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
    <p class="note" style="margin-top:10px">時間標點依官方字幕的發言段落推算，可能差幾秒；跳轉時會提早 2 秒開始。14:06–17:24 與 27:58–29:04 為廣告。</p>
   </div>
   <div class="card" style="padding:12px">
@@ -414,6 +446,7 @@ html[data-theme=dark] .pick button.on{color:#17200f}
 <!-- SENTENCES -->
 <section class="page" id="sents">
  <div class="sec-h"><div><span class="stage">Step 2 · Shadow 跟讀模仿</span><h2>💬 金句 100</h2><p class="mute">播放 → 跟讀錄音 → 回放對照 → 按 ✓。斜線 / 是意群停頓。</p></div></div>
+ <div class="row" style="margin-bottom:10px"><input id="sQ" type="search" placeholder="🔍 搜尋金句（英文或中文關鍵字）" style="flex:1;min-width:200px"><select id="sSpk"><option value="">全部講者</option><option value="O">Obama</option><option value="H">Tom Hanks</option><option value="G">《Gilead》引文</option><option value="X">其他引述</option></select></div>
  <div class="daychips" id="sDays"></div>
  <div class="tbar">
   <div class="row">
@@ -457,32 +490,28 @@ html[data-theme=dark] .pick button.on{color:#17200f}
  <div class="sec-h"><div><h2>🧱 注音積木｜用「英文口說一點通」查句子</h2><p class="mute">每一句的 SoR 專利注音積木都以英文口說一點通查詢為準：看重音、音節與語調，再回來跟讀。</p></div>
   <a class="btn pri" href="https://sor-tone.web.app/" target="_blank" rel="noopener">開啟英文口說一點通 ↗</a></div>
  <div class="steps">
-  <div><b>1</b>選一句，按「🧱 英文口說一點通」——句子會自動複製並開啟網站。</div>
-  <div><b>2</b>在英文口說一點通選「打字輸入」，貼上（<span class="kbd">Ctrl</span>/<span class="kbd">⌘</span>+<span class="kbd">V</span>）後按 ↑。</div>
+  <div><b>1</b>在下方搜尋或挑一句，按「🧱 英文口說一點通」——句子會自動複製並開啟網站。</div>
+  <div><b>2</b>在英文口說一點通的「打字輸入」框貼上：<br>📱 手機：長按輸入框 →「貼上」<br>💻 電腦：<span class="kbd">Ctrl</span>/<span class="kbd">⌘</span>+<span class="kbd">V</span><br>再按 ↑ 產生注音積木。</div>
   <div><b>3</b>看注音積木的重音與音節，回到學習單「▶ 播放 → 🎙 錄音 → ⇄ 對照」。</div>
  </div>
- <div class="card" style="margin-bottom:14px">
-  <div class="row">
-   <select id="sorPick" style="flex:1;min-width:220px"></select>
-   <button class="btn pri" id="sorGo">🧱 用英文口說一點通查這句 ↗</button>
-   <button class="btn" id="sorCopy">📋 只複製</button>
-   <button class="btn" id="sorPlay">▶ 聽一次</button>
-  </div>
-  <p class="note" style="margin:10px 0 0">英文口說一點通目前不支援由網址直接帶入句子，所以學習單會先幫你複製，貼上即可。金句、語塊例句、換句話說、錯題本與測驗解答旁也都有 🧱 按鈕。</p>
- </div>
- <div class="card" style="margin-bottom:14px;padding:12px 6px">
-  <div class="row" style="padding:0 10px 8px;justify-content:space-between"><h3 style="margin:0">本日句子快查</h3><select id="sorDay"></select></div>
+ <div class="card" style="margin-bottom:14px;padding:14px 8px">
+  <div class="row" style="padding:0 8px 10px"><input id="sorQ" type="search" placeholder="🔍 搜尋句子（英文或中文）" style="flex:1;min-width:200px">
+   <select id="sorType"><option value="">全部類型</option><option value="s">金句</option><option value="p">換句話說</option><option value="e">語塊例句</option><option value="u">語句替換</option></select>
+   <select id="sorDay"><option value="">全部天數</option></select></div>
+  <div class="mute" id="sorCount" style="font-size:.85rem;padding:0 10px 6px"></div>
   <div id="sorList"></div>
+  <div style="text-align:center;padding-top:8px"><button class="btn sm" id="sorMore" hidden>顯示更多</button></div>
  </div>
- <h3 class="serif" style="margin:18px 0 8px">在本頁直接使用</h3>
- <iframe class="sor-frame" id="sorFrame" title="英文口說一點通" loading="lazy"></iframe>
- <p class="note">若上方框內沒有顯示，代表瀏覽器不允許嵌入，請用「🧱 用英文口說一點通查這句」在新分頁查詢。</p>
+ <details class="card" id="sorDet"><summary style="cursor:pointer;font-weight:700">在本頁直接使用英文口說一點通（展開）</summary>
+  <iframe class="sor-frame" id="sorFrame" title="英文口說一點通" loading="lazy" style="margin-top:10px"></iframe>
+  <p class="note">若框內沒有顯示，代表瀏覽器不允許嵌入，請改按句子旁的「🧱 英文口說一點通」在新分頁查詢。</p>
+ </details>
 </section>
 
 <!-- QUIZ -->
 <section class="page" id="quiz">
  <div class="qbox">
-  <div class="sec-h"><div><h2>📝 測驗</h2><p class="mute">題型：語塊意思、中翻英、例句填空、聽力辨句、換句話說配對。答錯自動進錯題本。</p></div></div>
+  <div class="sec-h"><div><h2>📝 測驗</h2><p class="mute">7 種題型：語塊意思、中→英語塊、例句填空、聽力辨句、金句中翻英、換句話說、語句替換。答錯自動進錯題本。</p></div></div>
   <div id="qSetup" class="card">
    <div class="row" style="margin-bottom:10px"><b>範圍</b><select id="qScope"></select></div>
    <div class="row" style="margin-bottom:10px"><b>題數</b><div class="seg" id="qCount"><button data-n="10" class="on">10 題</button><button data-n="20">20 題</button><button data-n="30">30 題</button></div></div>
@@ -556,7 +585,7 @@ html[data-theme=dark] .pick button.on{color:#17200f}
  <div class="fld"><b>中文</b><div class="seg" id="cmZh"><button data-x="after">英文後念中文</button><button data-x="before">先中文再英文</button><button data-x="off">不念中文</button></div></div>
  <div class="fld"><b>順序</b><div><label><input type="checkbox" id="cmLoop" checked> 播完從頭循環</label><label><input type="checkbox" id="cmShuf"> 隨機順序</label></div></div>
  <div class="fld"><b>定時停止</b><select id="cmTimer"><option value="0">不限時</option><option value="15">15 分鐘</option><option value="30">30 分鐘</option><option value="45">45 分鐘</option><option value="60">60 分鐘</option></select></div>
- <p class="note" style="margin:12px 0">英文語音與語速沿用右上角設定（通勤建議選 🤖 Kokoro，不用網路）。播放時會盡量讓螢幕保持亮著；手機鎖定螢幕後，瀏覽器語音可能會暫停。</p>
+ <p class="note" style="margin:12px 0">英文語音與語速沿用頁首的語音設定（通勤建議選 🤖 Kokoro，不用網路）。播放時會盡量讓螢幕保持亮著；手機鎖定螢幕後，瀏覽器語音可能會暫停。</p>
  <div class="row" style="justify-content:flex-end"><button class="btn" id="cmCancel">取消</button><button class="btn pri" id="cmGo">▶ 開始朗讀</button></div>
 </div></div>
 <div class="cmbar" id="cmBar" aria-live="polite">
@@ -585,7 +614,7 @@ const plain=t=>t.replace(/\s*\/\s*/g,' ').replace(/\s+/g,' ').trim();
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const SPK={O:'Obama',H:'Tom Hanks',GO:'《Gilead》引文・Obama 朗讀',GH:'《Gilead》引文・Hanks 朗讀',RO:'Robinson 來信・Obama 引述',FH:'友人來信・Hanks 引述'};
 const BLANK={6:'is worth mentioning',7:"'ve got to",15:'take kindness for granted',17:'was relieved of',28:'hanging out with',30:'works out',31:'resonates with',35:'are shaped by',47:'going through'};
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2200);}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),1600);}
 function today(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
 /* ---------- state ---------- */
@@ -602,12 +631,13 @@ $('#reloadBtn').addEventListener('click',()=>location.reload());
 let cur='home';
 function go(id){
   if(!document.getElementById(id))return;
-  cur=id;$$('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  cur=id;$$('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.body.classList.toggle('on-home',id==='home');
+  {const tb=document.querySelector('#tabs button[data-target="'+id+'"]');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'});setTimeout(navHints,350);}
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.target===id));
   if(!(window.__cmOn&&window.__cmOn()))stopAll();
   if(id==='lab')renderLab();
   if(id==='home')renderHome(); if(id==='prog')renderProg(); if(id==='wrong')renderWrong();
-  if(id==='video')ensureVideo(); if(id==='sor'){ensureSor();$('#sorDay').value=String(ST.day.s||0);renderSorList();}
+  if(id==='video')ensureVideo(); if(id==='sor'){renderSorList();}
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-target]');if(b){e.preventDefault();go(b.dataset.target);}});
@@ -688,34 +718,42 @@ async function toggleRec(key,btn){
 }
 function playRec(key){return new Promise(res=>{if(!REC[key]){toast('還沒有錄音');res();return;}stopAll();const a=new Audio(REC[key]);curAudio=a;a.onended=res;a.onerror=res;a.play().catch(res);});}
 async function compare(key,text,el){const ok=await speak(text,key,el);if(ok)setTimeout(()=>playRec(key),300);}
-function recBtns(key){const has=!!REC[key];return '<button class="btn sm rec" data-rec="'+key+'">'+(has?'🎙 重錄':'🎙 錄音')+'</button><button class="btn sm" data-pb="'+key+'"'+(has?'':' disabled')+'>▷ 回放</button><button class="btn sm" data-cmp="'+key+'"'+(has?'':' disabled')+' data-pb="1">⇄ 對照</button>';}
+function recBtns(key){const has=!!REC[key];return '<button class="btn sm rec" data-rec="'+key+'">'+(has?'🎙 重錄':'🎙 錄音')+'</button><button class="btn sm" data-pb="'+key+'"'+(has?'':' disabled title="先錄音才能回放"')+'>▷ 回放</button><button class="btn sm" data-cmp="'+key+'"'+(has?'':' disabled title="先錄音才能對照"')+' data-pb="1">⇄ 對照</button>';}
 
 /* ---------- SoR ---------- */
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();return ok;}}
-function toSor(t){let w=null;try{w=window.open('https://sor-tone.web.app/','_blank');if(w)w.opener=null;}catch(e){}copyText(t).then(ok=>{toast(ok?'已複製：在英文口說一點通「打字輸入」貼上，按 ↑ 產生注音積木':'請手動複製這句：'+t);});if(!w){ensureSor();toast('已複製句子；新分頁被擋住，請在「注音積木查詢」頁使用');}}
+function toSor(t){let w=null;try{w=window.open('https://sor-tone.web.app/','_blank');if(w)w.opener=null;}catch(e){}copyText(t).then(ok=>{toast(ok?'已複製：在英文口說一點通「打字輸入」貼上，按 ↑ 產生注音積木':'請手動複製這句：'+t);});if(!w){toast('已複製句子；新分頁被擋住，請到「注音積木查詢」頁下方展開嵌入版使用');}}
 const SORB=k=>'<button class="btn sm sorb" data-sor="'+k+'" title="複製這句並開啟英文口說一點通，查注音積木">🧱 英文口說一點通</button>';
 let sorLoaded=false;function ensureSor(){if(!sorLoaded){$('#sorFrame').src='https://sor-tone.web.app/';sorLoaded=true;}}
-(function(){const sel=$('#sorPick');let h='<optgroup label="金句 100">';D.sents.forEach(s=>{h+='<option value="s'+s.n+'">'+s.n+'. '+esc(plain(s.t))+'</option>';});h+='</optgroup><optgroup label="換句話說 50">';D.paras.forEach(p=>{h+='<option value="p'+p.n+'">P'+p.n+'. '+esc(p.p)+'</option>';});h+='</optgroup><optgroup label="語塊例句 50">';D.chunks.forEach(c=>{h+='<option value="e'+c.n+'">C'+c.n+'. '+esc(c.ex)+'</option>';});sel.innerHTML=h+'</optgroup>';})();
-function sorText(){const v=$('#sorPick').value,n=+v.slice(1);if(v[0]==='s')return plain(D.sents[n-1].t);if(v[0]==='p')return D.paras[n-1].p;return D.chunks[n-1].ex;}
-$('#sorCopy').addEventListener('click',async()=>{toast(await copyText(sorText())?'已複製':'請手動複製');});
-$('#sorGo').addEventListener('click',()=>toSor(sorText()));
-(function(){let h='';D.days.forEach((d,i)=>{h+='<option value="'+i+'">Day '+(i+1)+'｜'+esc(d[1])+'</option>';});$('#sorDay').innerHTML=h;})();
-function renderSorList(){const d=+$('#sorDay').value;let h='';
-  D.sents.filter(x=>x.d===d).forEach(x=>{h+='<div class="sq"><div><span class="num gold serif">'+x.n+'</span> <span class="en" data-k="s'+x.n+'">'+enHTML(x.t)+'</span><div class="zh" style="font-size:.85rem">'+esc(x.zh)+'</div></div><div class="row" style="flex:none"><button class="btn sm" data-say="s'+x.n+'">▶</button>'+SORB('s'+x.n)+'</div></div>';});
-  D.paras.filter(x=>x.d===d).forEach(x=>{h+='<div class="sq"><div><span class="num gold serif">P'+x.n+'</span> <span class="en" data-k="p'+x.n+'">'+enHTML(x.p)+'</span><div class="zh" style="font-size:.85rem">換句話說｜'+esc(x.zh)+'</div></div><div class="row" style="flex:none"><button class="btn sm" data-say="p'+x.n+'">▶</button>'+SORB('p'+x.n)+'</div></div>';});
-  $('#sorList').innerHTML=h;}
-$('#sorDay').addEventListener('change',renderSorList);
-$('#sorPlay').addEventListener('click',()=>speak(sorText(),$('#sorPick').value,null));
+let SORALL=null,sorShow=30;
+function sorAll(){if(SORALL)return SORALL;const a=[];
+  D.sents.forEach(x=>a.push({k:'s'+x.n,ty:'s',d:x.d,lab:String(x.n),t:plain(x.t),show:x.t,zh:x.zh,tag:'金句'}));
+  D.paras.forEach(x=>a.push({k:'p'+x.n,ty:'p',d:x.d,lab:'P'+x.n,t:x.p,show:x.p,zh:x.zh,tag:'換句話說'}));
+  D.chunks.forEach(x=>{a.push({k:'e'+x.n,ty:'e',d:x.d,lab:'C'+x.n,t:x.ex,show:x.ex,zh:x.exzh,tag:'語塊例句｜'+x.c});x.subs.forEach((u,i)=>a.push({k:'u'+x.n+'_'+i,ty:'u',d:x.d,lab:'C'+x.n+'-'+(i+1),t:u.t,show:u.t,zh:u.zh,tag:'語句替換｜'+x.c}));});
+  return SORALL=a;}
+(function(){let h='<option value="">全部天數</option>';D.days.forEach((d,i)=>{h+='<option value="'+i+'">Day '+(i+1)+'｜'+esc(d[1])+'</option>';});$('#sorDay').innerHTML=h;})();
+function renderSorList(){const q=($('#sorQ').value||'').trim().toLowerCase(),ty=$('#sorType').value,dv=$('#sorDay').value;
+  const list=sorAll().filter(x=>(!ty||x.ty===ty)&&(dv===''||x.d===+dv)&&(!q||x.t.toLowerCase().includes(q)||x.zh.includes(q)));
+  $('#sorCount').textContent='共 '+list.length+' 句'+(list.length>sorShow?'，先顯示 '+sorShow+' 句':'');
+  $('#sorList').innerHTML=list.length?list.slice(0,sorShow).map(x=>'<div class="sq"><div><span class="num gold serif">'+esc(x.lab)+'</span> <span class="pill">Day '+(x.d+1)+'｜'+esc(x.tag)+'</span><div class="en" data-k="'+x.k+'" style="margin-top:4px">'+enHTML(x.show)+'</div><div class="zh" style="font-size:.85rem">'+esc(x.zh)+'</div></div><div class="row" style="flex:none"><button class="btn sm" data-say="'+x.k+'">▶ 播放</button>'+SORB(x.k)+'</div></div>').join(''):'<div class="empty">找不到符合的句子。</div>';
+  $('#sorMore').hidden=list.length<=sorShow;}
+$('#sorQ').addEventListener('input',()=>{sorShow=30;clearTimeout(renderSorList._t);renderSorList._t=setTimeout(renderSorList,200);});
+$('#sorType').addEventListener('change',()=>{sorShow=30;renderSorList();});$('#sorDay').addEventListener('change',()=>{sorShow=30;renderSorList();});
+$('#sorMore').addEventListener('click',()=>{sorShow+=30;renderSorList();});
+$('#sorDet').addEventListener('toggle',()=>{if($('#sorDet').open)ensureSor();});
 
 /* ---------- video ---------- */
 const YT_BASE='https://www.youtube-nocookie.com/embed/oJXXnwEObyo?enablejsapi=1&rel=0&playsinline=1';
 let ytLoaded=false;
-function ensureVideo(){const f=$('#yt');if(!f.src){f.src=YT_BASE+(location.origin&&location.origin!=='null'?'&origin='+encodeURIComponent(location.origin):'');f.addEventListener('load',()=>{ytLoaded=true;try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'yt'}),'*');}catch(e){}});}}
+function ensureVideo(){}
+function loadVideo(start,auto){const f=$('#yt');$('.vid').classList.add('live');ytLoaded=false;f.src=YT_BASE+(start?'&start='+start:'')+(auto?'&autoplay=1':'')+(location.origin&&location.origin!=='null'?'&origin='+encodeURIComponent(location.origin):'');f.addEventListener('load',()=>{ytLoaded=true;try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'yt'}),'*');}catch(e){}},{once:true});}
+$('#ytPoster').addEventListener('click',()=>loadVideo(0,1));
+function _oldEnsure(){const f=$('#yt');if(!f.src){f.src=YT_BASE+(location.origin&&location.origin!=='null'?'&origin='+encodeURIComponent(location.origin):'');f.addEventListener('load',()=>{ytLoaded=true;try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'yt'}),'*');}catch(e){}});}}
 function ytCmd(func,args){try{$('#yt').contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[]}),'*');}catch(e){}}
 function seekVideo(t){
   go('video');const s=Math.max(0,Math.round(t)-2);const f=$('#yt');
   if(ytLoaded){ytCmd('seekTo',[s,true]);ytCmd('playVideo');}
-  else{f.src=YT_BASE+'&start='+s+'&autoplay=1';ytLoaded=false;f.addEventListener('load',()=>{ytLoaded=true;},{once:true});}
+  else loadVideo(s,1);
   toast('跳到 '+fmt(s));
 }
 const ADS=[[846,1044,'廣告（Audible／SoFi／Progressive）'],[1678,1744,'廣告（Airbnb）']];
@@ -731,7 +769,7 @@ function renderChaps(mode){
 }
 segInit('#chapSeg','cv','ch',renderChaps);renderChaps('ch');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-seek]');if(b){seekVideo(+b.dataset.seek);}});
-function fitVid(){$('#vidGrid').style.gridTemplateColumns=innerWidth<820?'1fr':'minmax(0,2fr) minmax(240px,1fr)';}
+function fitVid(){$('#vidGrid').style.gridTemplateColumns=innerWidth<1000?'1fr':'minmax(0,1.7fr) minmax(300px,1fr)';}
 addEventListener('resize',fitVid);fitVid();
 
 /* ---------- podcast ---------- */
@@ -787,18 +825,23 @@ let maskMode='none';
 segInit('#maskSeg','m','none',m=>{maskMode=m;renderSents();});
 function applySlash(){document.body.classList.toggle('noslash',!ST.slash);$('#slashBtn').classList.toggle('on',!!ST.slash);}
 $('#slashBtn').addEventListener('click',()=>{ST.slash=!ST.slash;save();applySlash();});
+const spkGroup=k=>k==='O'?'O':k==='H'?'H':(k==='GO'||k==='GH')?'G':'X';
+function sentMatch(s,q,sp){if(sp&&spkGroup(s.spk)!==sp)return false;if(!q)return true;q=q.toLowerCase();return plain(s.t).toLowerCase().includes(q)||s.zh.includes(q);}
 function renderSents(){
-  dayChips('#sDays','s',renderSents);const d=ST.day.s;const list=D.sents.filter(s=>s.d===d);
+  dayChips('#sDays','s',()=>{$('#sQ').value='';$('#sSpk').value='';renderSents();});const d=ST.day.s;const q=($('#sQ').value||'').trim(),sp=$('#sSpk').value;const searching=!!(q||sp);
+  const list=searching?D.sents.filter(s=>sentMatch(s,q,sp)):D.sents.filter(s=>s.d===d);
   const done=list.filter(s=>ST.sent[s.n]).length;
-  let h=dayHead(d,'<span class="mute">完成 '+done+' / 10</span>');
+  if(searching)$$('#sDays button').forEach(b=>b.classList.remove('on'));
+  let h=searching?'<div class="dayhead"><h3 class="serif" style="margin:0">搜尋結果：'+list.length+' 句</h3><button class="btn sm" id="sClear">✕ 清除搜尋</button></div>'+(list.length?'':'<div class="empty card">找不到符合的金句，換個關鍵字試試。</div>'):dayHead(d,'<span class="mute">完成 '+done+' / 10</span>');
   const box=$('#sList');box.className=maskMode==='zh'?'hidezh':maskMode==='en'?'hideen':'';
   list.forEach(s=>{const k='s'+s.n;
-    h+='<div class="sent'+(ST.sent[s.n]?' done':'')+'" id="card-'+k+'"><div class="meta"><span class="num">'+String(s.n).padStart(2,'0')+'</span><span class="pill">'+esc(SPK[s.spk])+'</span><button class="pill" data-seek="'+s.v+'" style="cursor:pointer">🎬 '+fmt(s.v)+'</button></div>'
+    h+='<div class="sent'+(ST.sent[s.n]?' done':'')+'" id="card-'+k+'"><div class="meta"><span class="num">'+String(s.n).padStart(2,'0')+'</span><span class="pill">Day '+(s.d+1)+'</span><span class="pill">'+esc(SPK[s.spk])+'</span><button class="pill" data-seek="'+s.v+'" style="cursor:pointer">🎬 '+fmt(s.v)+'</button></div>'
      +'<div class="en'+(maskMode==='en'?' mask':'')+'" data-k="'+k+'">'+enHTML(s.t)+'</div><div class="zh'+(maskMode==='zh'?' mask':'')+'">'+esc(s.zh)+'</div>'
      +'<div class="acts"><button class="btn sm" data-say="'+k+'">▶ 播放</button><button class="btn sm" data-slow="'+k+'">🐢 慢速</button>'+recBtns(k)
      +SORB(k)+'<button class="btn sm '+(ST.sent[s.n]?'on':'')+'" data-done="'+s.n+'">'+(ST.sent[s.n]?'✓ 已練習':'○ 標記練習完成')+'</button></div></div>';});
-  box.innerHTML=h;
+  box.innerHTML=h;const c=$('#sClear');if(c)c.onclick=()=>{$('#sQ').value='';$('#sSpk').value='';renderSents();};
 }
+$('#sQ').addEventListener('input',()=>{clearTimeout(renderSents._t);renderSents._t=setTimeout(renderSents,200);});$('#sSpk').addEventListener('change',renderSents);
 function textOf(k){if(TXT[k])return TXT[k];const n=+k.slice(1);switch(k[0]){case's':return plain(D.sents[n-1].t);case'c':return D.chunks[n-1].c;case'e':return D.chunks[n-1].ex;case'p':return D.paras[n-1].p;case'o':return D.paras[n-1].o;}return'';}
 function elOf(k){return document.querySelector('.page.on .en[data-k="'+k+'"]');}
 document.addEventListener('click',e=>{
@@ -831,7 +874,7 @@ function renderChunks(){
   const known=list.filter(c=>ST.chunk[c.n]===1).length;let h=dayHead(d,'<span class="mute">已會 '+known+' / 5</span>');
   if(cMode==='deck'){cIdx=Math.min(cIdx,list.length-1);const c=list[cIdx];
     h+='<div class="fc-big">'+chunkCard(c,true)+chunkActs(c)+'<div class="fc-nav"><button class="btn" data-cnav="-1">‹ 上一張</button><span class="mute" style="align-self:center">'+(cIdx+1)+' / '+list.length+'</span><button class="btn" data-cnav="1">下一張 ›</button></div></div>';
-  }else{h+='<div class="grid g3">';list.forEach(c=>{h+='<div>'+chunkCard(c,false)+chunkActs(c)+'</div>';});h+='</div>';}
+  }else{h+='<div class="cgrid">';list.forEach(c=>{h+='<div>'+chunkCard(c,false)+chunkActs(c)+'</div>';});h+='</div>';}
   $('#cWrap').innerHTML=h;
 }
 document.addEventListener('click',e=>{const t=e.target;let b;
@@ -850,7 +893,7 @@ function renderParas(){
     h+='<div class="sent'+(s.done?' done':'')+'"><div class="meta"><span class="num">P'+String(p.n).padStart(2,'0')+'</span><span class="pill">原句 #'+p.src+'</span><button class="pill" data-seek="'+p.v+'" style="cursor:pointer">🎬 '+fmt(p.v)+'</button></div>'
      +'<div class="en" data-k="o'+p.n+'">'+enHTML(p.o)+'</div><div class="acts" style="margin-top:4px"><button class="btn sm" data-say="o'+p.n+'">▶ 原句</button></div>'
      +'<p class="mute" style="margin:10px 0 6px">✍️ 用自己的話改寫這句（意思相同、換掉關鍵語塊）：</p><textarea data-ptxt="'+p.n+'" placeholder="Try it in your own words…">'+esc(s.txt||'')+'</textarea>'
-     +'<div class="acts"><button class="btn sm pri" data-pshow="'+p.n+'">👀 看參考答案</button></div>'
+     +'<div class="acts"><button class="btn sm pri" data-pshow="'+p.n+'">'+(s.shown?'🙈 隱藏參考答案':'👀 看參考答案')+'</button></div>'
      +'<div class="ans'+(s.shown?' show':'')+'" id="ans'+p.n+'"><div class="en" data-k="p'+p.n+'" style="font-size:1.18rem;margin:0">'+enHTML(p.p)+'</div><div class="zh">'+esc(p.zh)+'</div><div class="swap" style="margin-top:6px">🔑 '+esc(p.note)+'</div>'
      +'<div class="acts"><button class="btn sm" data-say="p'+p.n+'">▶ 播放</button><button class="btn sm" data-slow="p'+p.n+'">🐢 慢速</button>'+recBtns('p'+p.n)+SORB('p'+p.n)+''
      +'<button class="btn sm '+(s.done?'on':'')+'" data-pdone="'+p.n+'">'+(s.done?'✓ 已完成':'○ 標記完成')+'</button></div></div></div>';});
@@ -858,7 +901,7 @@ function renderParas(){
 }
 document.addEventListener('input',e=>{const t=e.target.closest('[data-ptxt]');if(t){const n=t.dataset.ptxt;ST.para[n]=Object.assign(ST.para[n]||{},{txt:t.value});clearTimeout(t._s);t._s=setTimeout(save,400);}});
 document.addEventListener('click',e=>{let b;
-  if((b=e.target.closest('[data-pshow]'))){const n=b.dataset.pshow;const box=$('#ans'+n);box.classList.toggle('show');ST.para[n]=Object.assign(ST.para[n]||{},{shown:box.classList.contains('show')});save();}
+  if((b=e.target.closest('[data-pshow]'))){const n=b.dataset.pshow;const box=$('#ans'+n);const ta=document.querySelector('[data-ptxt="'+n+'"]');if(!box.classList.contains('show')&&ta&&!ta.value.trim()&&!b.dataset.warned){b.dataset.warned='1';toast('先寫下你的改寫，再看答案效果最好；想直接看就再按一次');ta.focus();return;}box.classList.toggle('show');b.textContent=box.classList.contains('show')?'🙈 隱藏參考答案':'👀 看參考答案';ST.para[n]=Object.assign(ST.para[n]||{},{shown:box.classList.contains('show')});save();}
   if((b=e.target.closest('[data-pdone]'))){const n=b.dataset.pdone;const s=ST.para[n]=ST.para[n]||{};s.done=!s.done;s.shown=true;save();renderParas();const st=dayStat(ST.day.p);if(s.done&&st.pd===5)toast('🎉 Day '+(ST.day.p+1)+' 換句話說全部完成！');}
 });
 
@@ -925,7 +968,7 @@ function wrongDesc(w){const C=D.chunks,S=D.sents,P=D.paras;
   if(w.t==='cm'||w.t==='cz'||w.t==='cf'){const c=C[w.r-1];return{q:esc(c.c)+'　<span class="mute">'+esc(c.zh)+'</span>',a:esc(c.ex),k:'e'+c.n};}
   if(w.t==='ls'||w.t==='sz'){const s=S[w.r-1];return{q:esc(plain(s.t)),a:esc(s.zh),k:'s'+s.n};}
   const p=P[w.r-1];return{q:esc(p.o),a:'→ '+esc(p.p)+'<br><span class="swap">🔑 '+esc(p.note)+'</span>',k:'p'+p.n};}
-function renderWrong(){const ws=Object.values(ST.wrong).sort((a,b)=>b.c-a.c||(b.last>a.last?1:-1));
+function renderWrong(){const ws=Object.values(ST.wrong).sort((a,b)=>b.c-a.c||(b.last>a.last?1:-1));$('#wRedo').disabled=!ws.length;$('#wClear').disabled=!ws.length;
   if(!ws.length){$('#wList').innerHTML='<div class="empty card">目前沒有錯題 🎉<br>做完測驗或在語塊按「× 還不熟」的題目會出現在這裡。</div>';return;}
   let h='<p class="mute">共 '+ws.length+' 題</p>';ws.forEach(w=>{const d=wrongDesc(w);h+='<div class="wi"><div class="row" style="justify-content:space-between"><div class="row"><span class="pill g">'+QT[w.t]+'</span><span class="pill">錯 '+w.c+' 次</span><span class="mute" style="font-size:.8rem">'+esc(w.last||'')+'</span></div><div class="row"><button class="btn sm" data-say="'+d.k+'">▶</button>'+SORB(d.k)+'<button class="btn sm" data-wdel="'+w.t+':'+w.r+'">刪除</button></div></div><div class="serif" style="font-size:1.08rem;margin-top:6px">'+d.q+'</div><div class="mute">'+d.a+'</div></div>';});
   $('#wList').innerHTML=h;}
@@ -950,12 +993,12 @@ $('#calNext').addEventListener('click',()=>{calM.setMonth(calM.getMonth()+1);ren
 function totals(){const u=Object.keys(ST.sub||{}).length,ch=Object.keys(ST.chal||{}).length,mn=(ST.mine||[]).length,s=Object.keys(ST.sent).length,c=Object.values(ST.chunk).filter(v=>v===1).length,p=Object.values(ST.para).filter(v=>v&&v.done).length;
   const qz=ST.quiz.length,avg=qz?Math.round(ST.quiz.reduce((a,q)=>a+q.score/q.total,0)/qz*100):0;let dd=0;for(let i=0;i<10;i++)if(dayStat(i).complete)dd++;
   return{s,c,p,qz,avg,dd,u,ch,mn,w:Object.keys(ST.wrong).length};}
-function statCard(v,l,pct){return '<div class="card stat"><div class="v">'+v+'</div><div class="l">'+l+'</div>'+(pct!=null?'<div class="meter"><i style="width:'+pct+'%"></i></div>':'')+'</div>';}
-function dayCards(){let h='';D.days.forEach((d,i)=>{const st=dayStat(i);h+='<button class="dayc'+(st.complete?' done':'')+'" data-goday="'+i+'"><div class="d">DAY '+(i+1)+(st.complete?' ✓':'')+'</div><div class="serif" style="font-size:1rem">'+esc(d[1])+'</div><div class="mute" style="font-size:.78rem">'+esc(d[0])+'</div><div class="mute" style="font-size:.78rem;margin-top:4px">金句 '+st.sd+'/10・語塊 '+st.cd+'/5・改寫 '+st.pd+'/5</div><div class="meter"><i style="width:'+Math.round(st.done/st.tot*100)+'%"></i></div></button>';});return h;}
+function statCard(v,l,pct){return '<div class="card stat"><div class="v">'+v+'</div><div class="l">'+l+'</div>'+(pct!=null?'<div class="meter"><i style="width:'+Math.round(pct)+'%"></i></div><div class="pct">'+Math.round(pct)+'%</div>':'')+'</div>';}
+function dayCards(){let h='';D.days.forEach((d,i)=>{const st=dayStat(i);h+='<button class="dayc'+(st.complete?' done':'')+'" data-goday="'+i+'"><div class="d">DAY '+(i+1)+(st.complete?' ✓':'')+'</div><div class="serif" style="font-size:1rem">'+esc(d[1])+'</div><div class="mute" style="font-size:.78rem">'+esc(d[0])+'</div><div class="mute" style="font-size:.78rem;margin-top:4px">金句 '+st.sd+'/10・語塊 '+st.cd+'/5・改寫 '+st.pd+'/5</div><div class="meter"><i style="width:'+Math.round(st.done/st.tot*100)+'%"></i></div><div class="pct">'+Math.round(st.done/st.tot*100)+'%</div></button>';});return h;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-goday]');if(b){const d=+b.dataset.goday;ST.day.s=ST.day.c=ST.day.p=d;save();go('sents');renderSents();}});
 function renderHome(){const t=totals();$('#homeStats').innerHTML=statCard(t.s+'<small style="font-size:1rem">/100</small>','金句跟讀',t.s)+statCard(t.c+'<small style="font-size:1rem">/50</small>','語塊已會',t.c*2)+statCard(streak()+'<small style="font-size:1rem"> 天</small>','連續打卡'+(ST.checkin.includes(today())?'（今天已打卡）':'（今天還沒打卡）'),null);$('#homeDays').innerHTML=dayCards();}
 function renderProg(){const t=totals();
-  $('#pStats').innerHTML=statCard(t.s+'/100','金句已練習',t.s)+statCard(t.c+'/50','語塊已會',t.c*2)+statCard(t.p+'/50','換句話說完成',t.p*2)+statCard(t.u+'/50','語句替換完成',t.u*2)+statCard(t.ch+'/10','換句話說挑戰',t.ch*10)+statCard(t.mn,'我的句子本',null)+statCard(t.dd+'/10','完成天數',t.dd*10)+statCard(ST.recs||0,'錄音次數',null)+statCard(t.qz,'測驗次數'+(t.qz?'｜平均 '+t.avg+'%':''),null)+statCard(t.w,'錯題本題數',null)+statCard(ST.checkin.length,'打卡天數',null);
+  $('#pStats').innerHTML=statCard(t.s+'/100','金句已練習',t.s)+statCard(t.c+'/50','語塊已會',t.c*2)+statCard(t.p+'/50','換句話說完成',t.p*2)+statCard(t.u+'/50','語句替換完成',t.u*2)+statCard(t.ch+'/10','換句話說挑戰',t.ch*10)+statCard(t.mn,'我的句子本',null)+statCard(t.dd+'/10','完成天數',t.dd*10)+statCard(ST.recs||0,'錄音次數',null)+statCard(t.qz,'測驗次數'+(t.qz?'｜平均 '+t.avg+'%':''),null)+statCard(t.w,'錯題本題數',null)+statCard(ST.checkin.length,'打卡天數',null)+statCard(Object.keys(ST.sjSeen||{}).length,'主詞替換已練',null);
   $('#pDaysGrid').innerHTML=dayCards();renderCal();
   const qs=ST.quiz.slice(-12).reverse();$('#qHist').innerHTML=qs.length?'<table class="hist"><tr><th>日期</th><th>範圍</th><th>分數</th></tr>'+qs.map(q=>'<tr><td>'+esc(q.date)+' '+esc(q.time||'')+'</td><td>'+esc(q.label||'')+'</td><td><b class="gold">'+q.score+'/'+q.total+'</b></td></tr>').join('')+'</table>':'<p class="mute">還沒有測驗紀錄。</p>';}
 
@@ -1035,7 +1078,7 @@ let labView='sub';
 segInit('#labSeg','lv','sub',v=>{labView=v;stopAll();renderLab();});
 function setLab(v){labView=v;$$('#labSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lv===v));}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b){setLab(b.dataset.lab);go('lab');}});
-function play(k,t){return '<button class="btn sm" data-say="'+k+'">▶</button>';}
+function play(k,t){return '<button class="btn sm" data-say="'+k+'">▶ 播放</button>';}
 function renderLab(){if(cur!=='lab')return;({sub:renderSub,subj:renderSubj,lab:renderChunkLab,chal:renderChal,mine:renderMine})[labView]();}
 /* substitution */
 function renderSub(){const w=$('#labWrap');if(ST.day.u==null)ST.day.u=ST.day.c||0;
@@ -1049,7 +1092,7 @@ function renderSub(){const w=$('#labWrap');if(ST.day.u==null)ST.day.u=ST.day.c||
     if(c.alts&&c.alts.length){c.alts.forEach((a,i)=>{const k='a'+c.n+'_'+i;h+='<div class="subrow"><div class="en" data-k="'+k+'">'+enHTML(a)+'</div><div class="row" style="flex:none">'+play(k)+'</div></div>';});}
     else h+='<div class="subrow"><div><span class="en" data-k="g'+c.n+'" style="font-size:1.2rem">'+enHTML(c.syn)+'</span> <span class="mute" style="font-size:.85rem">（近義表達，換用時要注意語氣與句型）</span></div><div class="row" style="flex:none">'+play('g'+c.n)+'</div></div>';
     h+='<div class="lbl" style="color:var(--rose)">語句替換（粉色是換掉的部分）</div>';
-    c.subs.forEach((u,i)=>{const k='u'+c.n+'_'+i;h+='<div class="subrow"><div><div class="en" data-k="'+k+'">'+enHTMLh(u.t,u.h)+'</div><div class="zh">'+esc(u.zh)+'</div></div><div class="row" style="flex:none">'+play(k)+'<button class="btn sm" data-rec="'+k+'">🎙</button><button class="btn sm" data-pb="'+k+'"'+(REC[k]?'':' disabled')+'>▷</button>'+SORB(k)+'</div></div>';});
+    c.subs.forEach((u,i)=>{const k='u'+c.n+'_'+i;h+='<div class="subrow"><div><div class="en" data-k="'+k+'">'+enHTMLh(u.t,u.h)+'</div><div class="zh">'+esc(u.zh)+'</div></div><div class="row" style="flex:none">'+play(k)+'<button class="btn sm rec" data-rec="'+k+'">🎙 錄音</button><button class="btn sm" data-pb="'+k+'"'+(REC[k]?'':' disabled title="先錄音才能回放"')+'>▷ 回放</button>'+SORB(k)+'</div></div>';});
     h+='<div class="lbl" style="color:var(--coral)">✍️ 換你造句：保留「'+esc(c.c)+'」，換成你自己的內容</div><textarea data-subtxt="'+c.n+'" placeholder="Write your own sentence with “'+esc(c.c)+'”…">'+esc(ST.subtxt[c.n]||'')+'</textarea>'
      +'<div class="acts"><button class="btn sm" data-subsay="'+c.n+'">▶ 念我的句子</button><button class="btn sm" data-submine="'+c.n+'">➕ 存進我的句子本</button><button class="btn sm '+(ST.sub[c.n]?'on':'')+'" data-subdone="'+c.n+'">'+(ST.sub[c.n]?'✓ 已完成替換練習':'○ 標記完成')+'</button></div></div>';});
   $('#uList').innerHTML=h;}
@@ -1080,7 +1123,7 @@ function badNote(f,S){return f.bad&&f.bad.includes(S.s)?'<div class="warn">⚠ �
 /* chunk lab (11 subjects) */
 let LB={f:0,s:0,x:0};
 function labSentence(){const f=D.lab[LB.f],S=SUBJ[LB.s]||SUBJ[0],X=f.X[LB.x];const g=gen(f.tpl,S,X[0]);return{en:g.t,rg:g.r,zh:zhGen(f.zt,S,X[1])};}
-function renderChunkLab(){if(LB.s>=SUBJ.length)LB.s=0;const f=D.lab[LB.f],o=labSentence(),S=SUBJ[LB.s];ST.labSeen['v2-'+LB.f+'-'+LB.s+'-'+LB.x]=1;save();TXT.lab=o.en;
+function renderChunkLab(user){if(LB.s>=SUBJ.length)LB.s=0;const f=D.lab[LB.f],o=labSentence(),S=SUBJ[LB.s];if(user){ST.labSeen['v2-'+LB.f+'-'+LB.s+'-'+LB.x]=1;save();}TXT.lab=o.en;
   const seen=Object.keys(ST.labSeen).filter(k=>k.startsWith('v2-')).length,total=D.lab.length*SUBJ.length*5;
   let h='<div class="card" style="--sc:var(--coral)"><span class="stage">Generate · 保留語塊，自由組句</span><h3 class="serif" style="margin:4px 0 10px">Chunk Lab 語塊實驗室</h3>'
    +'<div class="lbl" style="color:var(--ink)">① 選核心語塊</div><div class="pick">'+D.lab.map((x,i)=>'<button data-lf="'+i+'" class="'+(i===LB.f?'on':'')+'">'+esc(x.chunk)+'｜'+esc(x.czh)+'</button>').join('')+'</div>'
@@ -1088,20 +1131,20 @@ function renderChunkLab(){if(LB.s>=SUBJ.length)LB.s=0;const f=D.lab[LB.f],o=labS
    +'<div class="lbl" style="color:var(--ink)">③ 替換內容</div><div class="pick">'+f.X.map((x,i)=>'<button data-lx="'+i+'" class="'+(i===LB.x?'on':'')+'">'+esc(x[0])+'</button>').join('')+'</div>'
    +'<div class="labo"><div class="mute" style="font-size:.85rem">你生成的英文句子（粉色是替換的字，底線是保留的語塊）</div><div class="en" data-k="lab">'+enHTMLr(o.en,o.rg,f.chunk)+'</div><div class="zh" style="margin-top:4px">'+esc(o.zh)+'</div>'+badNote(f,S)+'</div>'
    +'<div class="acts" style="justify-content:center"><button class="btn pri" data-say="lab">▶ 念出來</button><button class="btn" id="labRnd">🎲 再換一句</button><button class="btn" id="labCopy">📋 複製句子</button>'+recBtns('lab')+SORB('lab')+'<button class="btn" id="labMine">➕ 存進句子本</button></div>'
-   +'<p class="mute" style="text-align:center;font-size:.85rem;margin:10px 0 0">'+D.lab.length+' 組語塊 × '+SUBJ.length+' 種主詞 × 5 種內容＝'+total+' 種句子組合　｜　你已經生成 <b class="gold">'+seen+'</b> 種</p></div>'
+   +'<p class="mute" style="text-align:center;font-size:.85rem;margin:10px 0 0">'+D.lab.length+' 組語塊 × '+SUBJ.length+' 種主詞 × 5 種內容＝'+total+' 種句子組合　｜　你已經動手組過 <b class="gold">'+seen+'</b> 種</p></div>'
    +'<div class="card" style="margin-top:14px"><h3 style="margin-top:0">換句話說提示</h3><p class="mute" style="margin:0">'+esc(f.chunk)+' → '+esc((D.chunks.find(c=>c.c===f.chunk)||{}).syn||'')+'<br>試著把上面那句改用近義說法再念一次，必要時調整文法。</p></div>';
   $('#labWrap').innerHTML=h;
-  $('#labRnd').onclick=()=>{LB={f:Math.floor(Math.random()*D.lab.length),s:Math.floor(Math.random()*SUBJ.length),x:Math.floor(Math.random()*5)};renderChunkLab();};
+  $('#labRnd').onclick=()=>{LB={f:Math.floor(Math.random()*D.lab.length),s:Math.floor(Math.random()*SUBJ.length),x:Math.floor(Math.random()*5)};renderChunkLab(1);};
   $('#labCopy').onclick=async()=>toast(await copyText(o.en)?'已複製':'請手動複製');
   $('#labMine').onclick=()=>addMine(o.en,'Chunk Lab');}
 document.addEventListener('click',e=>{let b;if(cur!=='lab')return;
-  if((b=e.target.closest('[data-lf]'))){LB.f=+b.dataset.lf;renderChunkLab();}
-  else if((b=e.target.closest('[data-ls]'))){LB.s=+b.dataset.ls;renderChunkLab();}
-  else if((b=e.target.closest('[data-lx]'))){LB.x=+b.dataset.lx;renderChunkLab();}});
+  if((b=e.target.closest('[data-lf]'))){LB.f=+b.dataset.lf;renderChunkLab(1);}
+  else if((b=e.target.closest('[data-ls]'))){LB.s=+b.dataset.ls;renderChunkLab(1);}
+  else if((b=e.target.closest('[data-lx]'))){LB.x=+b.dataset.lx;renderChunkLab(1);}});
 
 /* subject substitution drill */
 let SJ={f:0,s:0,hide:false};
-function renderSubj(){const f=D.subf[SJ.f],S=SUBJ[SJ.s],g=gen(f.t,S);TXT.sj=g.t;ST.sjSeen=ST.sjSeen||{};ST.sjSeen[SJ.f+'-'+SJ.s]=1;save();
+function renderSubj(user){const f=D.subf[SJ.f],S=SUBJ[SJ.s],g=gen(f.t,S);TXT.sj=g.t;ST.sjSeen=ST.sjSeen||{};if(user){ST.sjSeen[SJ.f+'-'+SJ.s]=1;save();}
   const seen=Object.keys(ST.sjSeen).length,total=D.subf.length*SUBJ.length;
   let h='<div class="card" style="--sc:var(--sage)"><span class="stage">Substitute · 主詞替換</span><h3 class="serif" style="margin:4px 0 4px">換主詞，動詞跟著變</h3><p class="mute" style="margin:0 0 10px">同一個語塊，換上 11 種主詞，練習動詞、be 動詞、所有格與反身代名詞的變化。</p>'
    +'<div class="lbl" style="color:var(--ink)">① 選句型</div><div class="pick">'+D.subf.map((x,i)=>'<button data-sjf="'+i+'" class="'+(i===SJ.f?'on':'')+'">Day '+x.d+'｜'+esc(x.c)+'</button>').join('')+'</div>'
@@ -1109,7 +1152,7 @@ function renderSubj(){const f=D.subf[SJ.f],S=SUBJ[SJ.s],g=gen(f.t,S);TXT.sj=g.t;
    +'<div class="labo"><div class="mute" style="font-size:.85rem">粉色是跟著主詞改變的字，底線是保留的語塊</div><div class="en" data-k="sj">'+enHTMLr(g.t,g.r,f.c)+'</div><div class="zh" style="margin-top:4px">'+esc(zhGen(f.z,S))+'</div>'+badNote(f,S)+'</div>'
    +'<div class="acts" style="justify-content:center"><button class="btn pri" data-say="sj">▶ 念出來</button><button class="btn" id="sjNext">下一個主詞 →</button><button class="btn" id="sjRnd">🎲 隨機</button>'+recBtns('sj')+SORB('sj')+'<button class="btn" id="sjMine">➕ 存進句子本</button></div>'
    +(f.note?'<p class="note" style="margin:12px 0 0">💡 '+esc(f.note)+'</p>':'')
-   +'<p class="mute" style="text-align:center;font-size:.85rem;margin:10px 0 0">'+D.subf.length+' 個句型 × '+SUBJ.length+' 種主詞＝'+total+' 句　｜　你已經練過 <b class="gold">'+seen+'</b> 句</p></div>';
+   +'<p class="mute" style="text-align:center;font-size:.85rem;margin:10px 0 0">'+D.subf.length+' 個句型 × '+SUBJ.length+' 種主詞＝'+total+' 句　｜　你已經換過 <b class="gold">'+seen+'</b> 句</p></div>';
   h+='<div class="card" style="margin-top:14px;--sc:var(--sage)"><div class="row" style="justify-content:space-between"><h3 style="margin:0">一次看 11 種主詞</h3><div class="row"><button class="btn sm" id="sjHide">'+(SJ.hide?'👀 全部顯示':'🙈 遮住變化的字')+'</button><button class="btn sm" id="sjAll">▶ 連續念</button></div></div>'
    +'<p class="mute" style="font-size:.85rem;margin:6px 0 8px">'+(SJ.hide?'先說出被遮住的字，再點一下對答案。':'按「遮住變化的字」可以自我測驗。')+'</p><table class="sjt'+(SJ.hide?' hidesw':'')+'">'
    +SUBJ.map((x,i)=>{const r=gen(f.t,x);TXT['sj'+i]=r.t;return '<tr class="'+(f.bad.includes(x.s)?'bad':'')+'" id="sjr'+i+'"><td>'+esc(sLab(x))+'</td><td><div class="en" data-k="sj'+i+'">'+enHTMLr(r.t,r.r,f.c)+'</div><div class="zh" style="font-size:.82rem">'+esc(zhGen(f.z,x))+(f.bad.includes(x.s)?'　<span style="color:var(--coral)">⚠ 語意不自然</span>':'')+'</div></td><td><button class="btn sm" data-say="sj'+i+'">▶</button></td></tr>';}).join('')+'</table></div>';
@@ -1121,14 +1164,14 @@ function renderSubj(){const f=D.subf[SJ.f],S=SUBJ[SJ.s],g=gen(f.t,S);TXT.sj=g.t;
    +'<li>助動詞 <b>can / can\'t</b> 不隨主詞變化。</li>'
    +'<li>文法正確不代表語意自然：It 通常指物品或動物，用在「懂得欣賞、想彌補」這類句子會很奇怪。</li></ul></div>';
   $('#labWrap').innerHTML=h;
-  $('#sjNext').onclick=()=>{SJ.s=(SJ.s+1)%SUBJ.length;renderSubj();setTimeout(()=>$('[data-say=sj]').click(),50);};
-  $('#sjRnd').onclick=()=>{SJ.f=Math.floor(Math.random()*D.subf.length);SJ.s=Math.floor(Math.random()*SUBJ.length);renderSubj();};
+  $('#sjNext').onclick=()=>{SJ.s=(SJ.s+1)%SUBJ.length;renderSubj(1);setTimeout(()=>$('[data-say=sj]').click(),50);};
+  $('#sjRnd').onclick=()=>{SJ.f=Math.floor(Math.random()*D.subf.length);SJ.s=Math.floor(Math.random()*SUBJ.length);renderSubj(1);};
   $('#sjMine').onclick=()=>addMine(g.t,'主詞替換');
   $('#sjHide').onclick=()=>{SJ.hide=!SJ.hide;renderSubj();};
   $('#sjAll').onclick=async()=>{for(let i=0;i<SUBJ.length;i++){if(cur!=='lab'||labView!=='subj')break;const r=$('#sjr'+i);if(r)r.scrollIntoView({block:'nearest',behavior:'smooth'});const ok=await speak(TXT['sj'+i],null,elOf('sj'+i));if(!ok)break;await new Promise(z=>setTimeout(z,500));}};}
 document.addEventListener('click',e=>{let b;if(cur!=='lab')return;
-  if((b=e.target.closest('[data-sjf]'))){SJ.f=+b.dataset.sjf;renderSubj();}
-  else if((b=e.target.closest('[data-sjs]'))){SJ.s=+b.dataset.sjs;renderSubj();}});
+  if((b=e.target.closest('[data-sjf]'))){SJ.f=+b.dataset.sjf;renderSubj(1);}
+  else if((b=e.target.closest('[data-sjs]'))){SJ.s=+b.dataset.sjs;renderSubj(1);}});
 /* paraphrasing challenge */
 let CI=0;
 function renderChal(){const x=D.chal[CI],k='x'+(CI+1),done=!!ST.chal[CI+1];
@@ -1142,7 +1185,7 @@ function renderChal(){const x=D.chal[CI],k='x'+(CI+1),done=!!ST.chal[CI+1];
    +'<div class="ans" id="chAns">'+x.refs.map((r,j)=>'<div class="subrow" style="border-top:'+(j?'1px dashed var(--line)':'0')+'"><div class="en" data-k="y'+(CI+1)+'_'+j+'" style="font-size:1.25rem;margin:0">'+enHTML(r)+'</div><div class="row" style="flex:none">'+play('y'+(CI+1)+'_'+j)+SORB('y'+(CI+1)+'_'+j)+'</div></div>').join('')+'<p class="mute" style="font-size:.85rem;margin:6px 0 0">近義語塊不一定能在所有語境直接互換，要兼顧語意、語氣與句型。</p></div>'
    +'<div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" id="chPrev">‹ 上一題</button><button class="btn '+(done?'on':'')+'" id="chDone">'+(done?'✓ 已完成':'○ 標記完成')+'</button><button class="btn" id="chNext">下一題 ›</button></div></div>';
   $('#labWrap').innerHTML=h;
-  $('#chShow').onclick=()=>$('#chAns').classList.toggle('show');
+  $('#chShow').onclick=()=>{const a=$('#chAns'),ta=document.querySelector('[data-chaltxt="'+CI+'"]');if(!a.classList.contains('show')&&ta&&!ta.value.trim()&&!$('#chShow').dataset.warned){$('#chShow').dataset.warned='1';toast('先說出或寫下你的版本；想直接看就再按一次');ta.focus();return;}a.classList.toggle('show');$('#chShow').textContent=a.classList.contains('show')?'🙈 隱藏參考答案':'👀 查看參考答案';};
   $('#chMine').onclick=()=>addMine(ST.chaltxt[CI],'換句話說挑戰：'+x.t);
   $('#chPrev').onclick=()=>{CI=(CI-1+D.chal.length)%D.chal.length;stopAll();renderChal();};
   $('#chNext').onclick=()=>{CI=(CI+1)%D.chal.length;stopAll();renderChal();};
@@ -1161,8 +1204,14 @@ document.addEventListener('click',e=>{let b;
   else if((b=e.target.closest('[data-mnsor]'))){toSor(ST.mine[+b.dataset.mnsor].t);}
   else if((b=e.target.closest('[data-mndel]'))){ST.mine.splice(+b.dataset.mndel,1);save();renderMine();}});
 
+function navHints(){const n=$('#tabs'),w=$('#navwrap');if(!n)return;w.classList.toggle('can-l',n.scrollLeft>4);w.classList.toggle('can-r',n.scrollLeft+n.clientWidth<n.scrollWidth-4);}
+$('#tabs').addEventListener('scroll',navHints,{passive:true});addEventListener('resize',navHints);
+$('#navL').addEventListener('click',()=>{$('#tabs').scrollBy({left:-220,behavior:'smooth'});});$('#navR').addEventListener('click',()=>{$('#tabs').scrollBy({left:220,behavior:'smooth'});});
+$('#ctrlTog').addEventListener('click',()=>{const h=$('header.top');h.classList.toggle('open');$('#ctrlTog').setAttribute('aria-expanded',h.classList.contains('open'));$('#ctrlTog').textContent=h.classList.contains('open')?'🔊 收合設定':'🔊 語音設定';fitHead();});
+function fitHead(){const h=$('header.top'),b=h.querySelector('.bar');h.style.top=innerWidth<=640?(-b.offsetHeight)+'px':'0px';}
+addEventListener('resize',fitHead);
 function renderAll(){renderSents();renderChunks();renderParas();renderHome();renderProg();renderWrong();}
-applyTheme();applySlash();updCheckBtn();renderAll();go('home');
+applyTheme();applySlash();updCheckBtn();renderAll();go('home');setTimeout(()=>{navHints();fitHead();},100);
 })();
 </script>
 </body>
